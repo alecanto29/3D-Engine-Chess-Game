@@ -19,7 +19,6 @@
    #include <source_location>
 
 
-
 /////////////////////////
 // RESERVED STRUCTURES //
 /////////////////////////
