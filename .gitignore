@@ -1,19 +1,19 @@
 *.o
 *.so
 *.a
-obj
-bin
+obj/
+bin/
 
 # Ignora la cartella .vs
 .vs/
 
-# Ignora la cartella x64/debug in tutte le posizioni
-x64/debug/
+# Ignora tutte le cartelle x64 ovunque nel progetto
+x64/
 
-# Ignora i file .users dentro client e engine
-client/*/.users
-engine/*/.users
+# Ignora i file .users dentro client e engine (corrisponde ai file con estensione .users in tutte le sottodirectory)
+client/**/*.users
+engine/**/*.users
 
-# Ignora la cartella x64/debug specificamente nelle cartelle client e engine
-client/**/x64/debug/
-engine/**/x64/debug/
+# Ignora tutte le cartelle x64 ovunque nelle cartelle client e engine
+client/**/x64/
+engine/**/x64/
