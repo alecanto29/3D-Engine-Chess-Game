@@ -17,3 +17,5 @@ engine/**/*.users
 # Ignora tutte le cartelle x64 ovunque nelle cartelle client e engine
 client/**/x64/
 engine/**/x64/
+
+.idea/
