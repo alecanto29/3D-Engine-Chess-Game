@@ -30,6 +30,6 @@ class Node : public Object {
 
 	std::shared_ptr<Node> findByName(std::string name);
 
-	void render(glm::mat4) override;
+	virtual void render(glm::mat4);
 };
 

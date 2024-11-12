@@ -48,6 +48,6 @@ std::shared_ptr<Node> Node::findByName(std::string name) {
 
 }
 
-void Node::render(glm::mat4) override {
+void Node::render(glm::mat4) {
 
 }
