@@ -18,7 +18,7 @@ void Node::setModelMatrix(glm::mat4 newMat) {
 }
 
 glm::mat4 Node::getWorldCoordinatesMatrix() const {
-   // TODO
+   return modelMatrix; // ritorna la matrice di posizione del modello?
 }
 
 Node* Node::getChild(int posizione) const {
@@ -55,9 +55,21 @@ unsigned int Node::getNumberOfChild() const {
 }
 
 Node* Node::findByName(std::string name) {
-   // Restituisce il nodo con il nome specificato
-}
 
+   if (getName() == name) {
+      return this;
+   }
+
+   // Itera sui figli e cerca ricorsivamente
+   for (Node* child : children) {
+      Node* result = child->findByName(name);
+      if (result != nullptr) { 
+         return result;
+      }
+   }
+
+   return nullptr;
+}
 void Node::render(glm::mat4 transform) {
    // TODO
 }
