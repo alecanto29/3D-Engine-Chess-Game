@@ -23,11 +23,6 @@ void Object::setName(std::string setName) {
 }
 
 unsigned int Object::idGenerator() {
-	static unsigned int counter = NULL;
-	if (counter == NULL) {
-		counter = 0;
-	}
-
-	counter++;
-	return counter;
+	static unsigned int counter = 0; 
+	return ++counter; // Incrementa prima di restituire
 }

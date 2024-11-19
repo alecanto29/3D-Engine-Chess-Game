@@ -5,9 +5,8 @@
 
 #include "Node.h"
 
-Node::Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix)
-   : children{ std::move(children) }, parent{ parent }, modelMatrix{ modelMatrix } {
-}
+Node::Node(std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 modelMatrix = glm::mat4(1.0f))
+    : children{ std::move(children) }, parent{ parent }, modelMatrix{ modelMatrix } {}
 
 void Node::pass(glm::mat4 viewMat, glm::mat4 modelMat) {
     glm::mat4 combinedMat = viewMat * (modelMat * getModelMatrix());
@@ -47,7 +46,10 @@ void Node::setModelMatrix(const glm::mat4& newModelMatrix) {
 }
 
 glm::mat4 Node::getWorldCoordinatesMatrix() const {
-   return modelMatrix; // ritorna la matrice di posizione del modello?
+    if (parent) {
+        return parent->getWorldCoordinatesMatrix() * modelMatrix;
+    }
+    return modelMatrix;
 }
 
 Node* Node::getChild(int posizione) const {
@@ -69,7 +71,7 @@ unsigned int Node::getNumberOfChild() const {
    return static_cast<unsigned int>(children.size());
 }
 
-Node* Node::findByName(std::string name) {
+Node* Node::findByName(const std::string& name) {
 
    if (getName() == name) {
       return this;

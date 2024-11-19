@@ -38,7 +38,7 @@ public:
 	glm::mat4 getModelMatrix() const;
 	void setModelMatrix(const glm::mat4& newModelMatrix);
 
-	Node* findByName(std::string name);
+	Node* findByName(const std::string& name);
 
 
 };
