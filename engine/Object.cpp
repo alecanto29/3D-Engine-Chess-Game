@@ -4,7 +4,6 @@
 #include "Object.h"
 
 
-
 Object::Object(std::string name) 
 	:name{name} {
 	id = idGenerator();

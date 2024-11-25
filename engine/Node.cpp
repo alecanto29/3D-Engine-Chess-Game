@@ -5,17 +5,21 @@
 
 #include "Node.h"
 
+//costruttore
 Node::Node(std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 modelMatrix = glm::mat4(1.0f))
-    : children{ std::move(children) }, parent{ parent }, modelMatrix{ modelMatrix } {}
+    : children{ std::move(children) }, parent{ parent }, localMatrix{ modelMatrix } {}
 
-void Node::pass(glm::mat4 viewMat, glm::mat4 modelMat) {
-    glm::mat4 combinedMat = viewMat * (modelMat * getModelMatrix());
+/*Il metodo pass aggiorna le matrici di tutti i nodi direttamente collegati
+al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
+a tutta la composizione*/
+void Node::pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix) {
+    glm::mat4 combinedMat = cameraMatrix * (parentMatrix * localMatrix);
 
     this->render(combinedMat);
     
-    for (Node* child : getChildren()) {
+    for (const auto& child : getChildren()) {
         if (child) {
-            child->pass(viewMat, combinedMat);
+            child->pass(cameraMatrix, combinedMat);
         }
     }
 }
@@ -37,19 +41,19 @@ void Node::removeChild(Node* childToRemove) {
 // Getter e setter //
 /////////////////////
 
-glm::mat4 Node::getModelMatrix() const {
-   return modelMatrix;
+glm::mat4 Node::getLocalMatrix() const {
+   return localMatrix;
 }
 
-void Node::setModelMatrix(const glm::mat4& newModelMatrix) {
-    modelMatrix = newModelMatrix;
+void Node::setLocalMatrix(const glm::mat4& newModelMatrix) {
+    localMatrix = newModelMatrix;
 }
 
-glm::mat4 Node::getWorldCoordinatesMatrix() const {
+glm::mat4 Node::getWorldMatrix() const {
     if (parent) {
-        return parent->getWorldCoordinatesMatrix() * modelMatrix;
+        return parent->getWorldMatrix() * localMatrix;
     }
-    return modelMatrix;
+    return localMatrix;
 }
 
 Node* Node::getChild(int posizione) const {

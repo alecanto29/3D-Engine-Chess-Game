@@ -5,7 +5,7 @@
 #include <GL/freeglut.h>
 
 struct Mesh : public Node {
-	void render(glm::mat4 modelView) override;
+	void render(const glm::mat4& finalMatrix) override;
 };
 
 

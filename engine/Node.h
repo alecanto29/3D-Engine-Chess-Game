@@ -10,18 +10,24 @@ class Node : public Object {
 private:
 	std::vector<Node*> children; // lista di puntatori ai nodi
 	Node* parent; // puntatore al nodo padre
-	glm::mat4 modelMatrix;
+	glm::mat4 localMatrix;
 
 public:
-	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
 
-	void pass(glm::mat4 viewMat, glm::mat4 modelMat);
+	//costruttore e distruttore
+	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
+	virtual ~Node() = default;
+
+	void pass(const glm::mat4& viewMat, const glm::mat4& modelMat);
 
 	/////////////////////
 	// Getter e setter //
     /////////////////////
 
-	glm::mat4 getWorldCoordinatesMatrix() const;
+	glm::mat4 getWorldMatrix() const;
+
+	glm::mat4 getLocalMatrix() const;
+	void setLocalMatrix(const glm::mat4& newModelMatrix);
 
 	Node* getChild(int posizione) const; 
 	void addChild(Node* child);
@@ -34,9 +40,6 @@ public:
 
 	Node* getParent() const;
 	void setParent(Node* newParent);
-
-	glm::mat4 getModelMatrix() const;
-	void setModelMatrix(const glm::mat4& newModelMatrix);
 
 	Node* findByName(const std::string& name);
 

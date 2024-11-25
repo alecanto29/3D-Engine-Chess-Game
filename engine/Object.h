@@ -11,17 +11,20 @@ public:
 
 	Object() = default;
 
-	// nel costruttore incrementa 
+	//costruttore e distruttore
 	Object(std::string name);
 	virtual ~Object() = default;
-	virtual void render(glm::mat4 modelView) = 0;
 
-	// per percorrere il grafico di scena e ritornare il primo oggetto che corrisponde a quell'id
+	virtual void render(const glm::mat4& finalMatrix) = 0;
+
+	// Genera ID univoci per ogni oggetto
+	static unsigned int idGenerator();
+
+	//getters e setters
 	unsigned int getID() const;
 
 	std::string getName() const;
 	void setName(std::string name);
 
-	// Genera ID univoci per ogni oggetto
-	static unsigned int idGenerator(); 
+
 };

@@ -4,7 +4,7 @@
 
 
 
-void Mesh::render(glm::mat4 combinedMat) {
+void Mesh::render(const glm::mat4& finalMatrix) {
     glm::vec3 vertices[] = {
         // Vertici frontali
         glm::vec3(-0.5f, -0.5f,  0.5f), // 0

@@ -35,7 +35,7 @@ struct Eng::Base::Reserved
    /**
     * Constructor.
     */
-   Reserved() : initFlag{ false } 
+   Reserved() : initFlag{ false }
    {}
 };
 

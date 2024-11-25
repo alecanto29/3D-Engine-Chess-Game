@@ -10,7 +10,7 @@ void Camera::setProjectionMatrix(glm::mat4 mat) {
    projectionMatrix = mat;
 }
 
-void Camera::render(glm::mat4 combinedMat){
+void Camera::render(const glm::mat4& finalMatrix){
     // La logica di rendering per la camera potrebbe essere diversa, perché la camera non è un oggetto visibile.
     std::cout << "Configurazione della Camera con matrice combinata" << std::endl;
 
@@ -21,9 +21,9 @@ void Camera::render(glm::mat4 combinedMat){
 }
 
 // ritorna l'inversa della matrice di worldCoordinates del nodo parent
-glm::mat4 Camera::getViewMatrix() {
+glm::mat4 Camera::getCameraMatrix() const{
     if (getParent()) {
-        return glm::inverse(getParent() ->getWorldCoordinatesMatrix());
+        return glm::inverse(getParent() ->getWorldMatrix()) * projectionMatrix;
     }
     return glm::mat4(1.0f); // Ritorna una matrice identità se non ha un parent
 
