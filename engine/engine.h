@@ -89,6 +89,8 @@ public: //
    bool init();
    bool free();   
 
+   void renderScene(const glm::mat4& cameraMatrix);
+
 
 ///////////
 private: //

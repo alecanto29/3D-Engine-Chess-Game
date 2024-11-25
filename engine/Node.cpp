@@ -24,6 +24,10 @@ void Node::pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix) {
     }
 }
 
+void render(const glm::mat4& finalMatrix) {
+    // Implementazione vuota per i nodi generici
+}
+
 void Node::addChild(Node* newChild) {
     children.push_back(newChild);
 }

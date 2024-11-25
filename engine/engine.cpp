@@ -13,6 +13,7 @@
 
    // Main include:
    #include "engine.h"
+   #include "Node.h"
    
    // C/C++:
    #include <iostream>   
@@ -31,11 +32,13 @@ struct Eng::Base::Reserved
    // Flags:
    bool initFlag;
    
+   //Root of thea scene graph:
+   Node* root;
 
    /**
     * Constructor.
     */
-   Reserved() : initFlag{ false }
+   Reserved() : initFlag{ false }, root(nullptr)
    {}
 };
 
@@ -88,19 +91,20 @@ Eng::Base ENG_API &Eng::Base::getInstance()
  */
 bool ENG_API Eng::Base::init()
 {
-   // Already initialized?
-   if (reserved->initFlag)
-   {
-      std::cout << "ERROR: engine already initialized" << std::endl;
-      return false;
-   }
+    // Already initialized?
+    if (reserved->initFlag)
+    {
+        std::cout << "ERROR: engine already initialized" << std::endl;
+        return false;
+    }
 
-   // Here you can initialize most of the graphics engine's dependencies and default settings...
-   
-   // Done:
-   std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
-   reserved->initFlag = true;
-   return true;
+    // Initialize scene graph root:
+    reserved->root = new Node();
+
+    // Done:
+    std::cout << "[>] Engine initialized" << std::endl;
+    reserved->initFlag = true;
+    return true;
 }
 
 
@@ -111,17 +115,40 @@ bool ENG_API Eng::Base::init()
  */
 bool ENG_API Eng::Base::free()
 {
-   // Not initialized?
-   if (!reserved->initFlag)
-   {
-      std::cout << "ERROR: engine not initialized" << std::endl;
-      return false;
-   }
+    // Non inizializzato?
+    if (!reserved->initFlag)
+    {
+        std::cout << "ERROR: engine not initialized" << std::endl;
+        return false;
+    }
 
-   // Here you can properly dispose of any allocated resource (including third-party dependencies)...
+    // Libera il grafo di scena
+    if (reserved->root)
+    {
+        delete reserved->root;
+        reserved->root = nullptr;
+    }
 
-   // Done:
-   std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
-   reserved->initFlag = false;
-   return true;
+    // Fatto:
+    std::cout << "[<] Engine deinitialized" << std::endl;
+    reserved->initFlag = false;
+    return true;
 }
+
+///////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Render the scene.
+ * @param cameraMatrix Camera transformation matrix
+ */
+void Eng::Base::renderScene(const glm::mat4& cameraMatrix)
+{
+    if (!reserved->root)
+    {
+        std::cout << "ERROR: Scene graph root not initialized" << std::endl;
+        return;
+    }
+
+    std::cout << "[>] Rendering scene..." << std::endl;
+    reserved->root->pass(glm::mat4(1.0f), cameraMatrix);
+}
+

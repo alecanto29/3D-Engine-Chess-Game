@@ -20,6 +20,7 @@ public:
 
 	void pass(const glm::mat4& viewMat, const glm::mat4& modelMat);
 
+	virtual void render(const glm::mat4& finalMatrix);
 	/////////////////////
 	// Getter e setter //
     /////////////////////
