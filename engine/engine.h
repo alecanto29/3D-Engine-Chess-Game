@@ -75,9 +75,13 @@ class ENG_API Base final
 public: //
 //////////	      
 
+    // Membri per la scena:
+    Node* rootNode;       // Nodo radice della scena
+    Camera* currentCamera; // Camera attuale
+
    // Const/dest:
-   Base(Base const &) = delete;
-   ~Base();
+    Base() : rootNode(nullptr), currentCamera(nullptr) {} // Costruttore privato per Singleton
+    ~Base() { free(); } // Assicurati di liberare risorse
 
    // Operators:
    void operator=(Base const &) = delete;
@@ -89,7 +93,7 @@ public: //
    bool init();
    bool free();   
 
-   void renderScene(const glm::mat4& cameraMatrix);
+   void renderScene();
 
 
 ///////////

@@ -12,8 +12,12 @@
 //////////////
 
    // Main include:
-   #include "engine.h"
-   #include "Node.h"
+    #include "engine.h"
+    #include "Node.h"
+    #include "Mesh.h"
+    #include "Camera.h"
+    #include <glm/glm.hpp>
+    #include <glm/gtc/matrix_transform.hpp>
    
    // C/C++:
    #include <iostream>   
@@ -91,20 +95,22 @@ Eng::Base ENG_API &Eng::Base::getInstance()
  */
 bool ENG_API Eng::Base::init()
 {
-    // Already initialized?
-    if (reserved->initFlag)
-    {
-        std::cout << "ERROR: engine already initialized" << std::endl;
-        return false;
-    }
+    // Inizializzazione del motore (già esistente):
+    std::cout << "[engine initialized]" << std::endl;
 
-    // Initialize scene graph root:
-    reserved->root = new Node();
+    // Creare la scena:
+        // Creare la scena:
+    rootNode = new Node();        // Allocazione dinamica per il nodo radice
+    auto mesh = new Mesh();       // Allocazione dinamica per la mesh
+    currentCamera = new Camera(); // Allocazione dinamica per la camera
 
-    // Done:
-    std::cout << "[>] Engine initialized" << std::endl;
-    reserved->initFlag = true;
-    return true;
+    // Configurare la camera:
+    currentCamera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);
+
+    // Aggiungere il nodo della mesh alla scena:
+    rootNode->addChild(mesh);
+    mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
+
 }
 
 
@@ -140,15 +146,15 @@ bool ENG_API Eng::Base::free()
  * Render the scene.
  * @param cameraMatrix Camera transformation matrix
  */
-void Eng::Base::renderScene(const glm::mat4& cameraMatrix)
+void Eng::Base::renderScene()
 {
-    if (!reserved->root)
+    if (!currentCamera || !rootNode)
     {
-        std::cout << "ERROR: Scene graph root not initialized" << std::endl;
+        std::cerr << "[error] Scene or camera not initialized!" << std::endl;
         return;
     }
 
-    std::cout << "[>] Rendering scene..." << std::endl;
-    reserved->root->pass(glm::mat4(1.0f), cameraMatrix);
+    // Passare la matrice della camera al nodo radice:
+    rootNode->pass(currentCamera->getCameraMatrix());
 }
 

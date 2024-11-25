@@ -39,7 +39,7 @@ int main(int argc, char *argv[])
    Eng::Base &eng = Eng::Base::getInstance();
    eng.init();
 
-   //eng.renderScene();
+   eng.renderScene();
 
    // Release engine:
    eng.free();

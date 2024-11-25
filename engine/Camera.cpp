@@ -6,8 +6,14 @@ glm::mat4 Camera::getProjectionMatrix() const {
    return projectionMatrix;
 }
 
-void Camera::setProjectionMatrix(glm::mat4 mat) {
-   projectionMatrix = mat;
+void Camera::setPerspective(float fov, float aspect, float nearPlane, float farPlane) {
+    projectionMatrix = glm::perspective(glm::radians(fov), aspect, nearPlane,
+        farPlane);
+}
+
+void Camera::setOrthographic(float left, float right, float bottom, float top,
+    float nearPlane, float farPlane) {
+    projectionMatrix = glm::ortho(left, right, bottom, top, nearPlane, farPlane);
 }
 
 void Camera::render(const glm::mat4& finalMatrix){
