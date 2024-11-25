@@ -7,6 +7,8 @@
 struct Camera : public Node {
 	glm::mat4 projectionMatrix;
 
+	Camera(const std::string& name, Node* parent, glm::mat4 localMatrix);
+
 	glm::mat4 getProjectionMatrix() const;
 	void setPerspective(float fov, float aspect, float nearPlane, float farPlane);
 	void setOrthographic(float left, float right, float bottom, float top,

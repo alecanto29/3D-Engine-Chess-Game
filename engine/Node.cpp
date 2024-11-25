@@ -24,7 +24,7 @@ void Node::pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix) {
     }
 }
 
-void render(const glm::mat4& finalMatrix) {
+void Node::render(const glm::mat4& finalMatrix) {
     // Implementazione vuota per i nodi generici
 }
 

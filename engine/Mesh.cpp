@@ -1,10 +1,15 @@
 
 #include "Mesh.h"
+#include <GL/freeglut.h>
 #include <iostream>
 
-
+Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix)
+    : Node({}, parent, localMatrix) { // Chiamata al costruttore di Node
+    setName(name);
+}
 
 void Mesh::render(const glm::mat4& finalMatrix) {
+    std::cout << "sono dentro render mesh" << std::endl;
     glm::vec3 vertices[] = {
         // Vertici frontali
         glm::vec3(-0.5f, -0.5f,  0.5f), // 0
@@ -18,8 +23,6 @@ void Mesh::render(const glm::mat4& finalMatrix) {
         glm::vec3(0.5f,  0.5f, -0.5f), // 6
         glm::vec3(-0.5f,  0.5f, -0.5f), // 7
     };
-
-    std::cout << "Rendering Mesh con matrice combinata" << std::endl;
     
     glBegin(GL_TRIANGLES);
 
@@ -78,5 +81,6 @@ void Mesh::render(const glm::mat4& finalMatrix) {
     glVertex3f(vertices[3].x, vertices[3].y, vertices[3].z);
 
     glEnd();
+    std::cout << "Rendering Mesh con matrice combinata" << std::endl;
 
 }

@@ -13,15 +13,13 @@
 
    // Main include:
     #include "engine.h"
-    #include "Node.h"
-    #include "Mesh.h"
-    #include "Camera.h"
-    #include <glm/glm.hpp>
-    #include <glm/gtc/matrix_transform.hpp>
    
    // C/C++:
    #include <iostream>   
    #include <source_location>
+#include <GL/freeglut.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 
 /////////////////////////
@@ -70,6 +68,7 @@ ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
  */
 ENG_API Eng::Base::~Base()
 {
+ free();
 #ifdef _DEBUG
    std::cout << "[-] " << std::source_location::current().function_name() << " invoked" << std::endl;
 #endif
@@ -93,25 +92,56 @@ Eng::Base ENG_API &Eng::Base::getInstance()
  * Init internal components. 
  * @return TF
  */
-bool ENG_API Eng::Base::init()
+bool ENG_API Eng::Base::init(int argc, char* argv[])
 {
-    // Inizializzazione del motore (già esistente):
+    // Inizializzazione del motore
     std::cout << "[engine initialized]" << std::endl;
 
-    // Creare la scena:
-        // Creare la scena:
-    rootNode = new Node();        // Allocazione dinamica per il nodo radice
-    auto mesh = new Mesh();       // Allocazione dinamica per la mesh
-    currentCamera = new Camera(); // Allocazione dinamica per la camera
+    ///////////////////////
+    // Inizializzazione FreeGLUT
+    ///////////////////////
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
+    glutInitWindowSize(800, 600);
+    glutInitWindowPosition(100, 100);
+    glutCreateWindow("FreeGLUT Example - Engine Window");
+    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
 
-    // Configurare la camera:
+    ///////////////////////
+    // Configurazione OpenGL
+    ///////////////////////
+    glClearColor(0.2f, 0.3f, 0.4f, 1.0f);
+    glEnable(GL_DEPTH_TEST);
+    glViewport(0, 0, 800, 600);
+
+    ///////////////////////
+    // Creazione della scena
+    ///////////////////////
+    rootNode = new Node({}, nullptr, glm::mat4(1.0f));
+    currentCamera = new Camera("MainCamera", rootNode, glm::mat4(1.0f));
     currentCamera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);
 
-    // Aggiungere il nodo della mesh alla scena:
+    auto mesh = new Mesh("MeshNode", rootNode, glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
     rootNode->addChild(mesh);
     mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
 
+    ///////////////////////
+    // Callback di Rendering
+    ///////////////////////
+    glutDisplayFunc([]() {
+        Eng::Base::getInstance().renderScene();
+    });
+
+    ///////////////////////
+    // Avvia il loop principale di FreeGLUT
+    ///////////////////////
+    reserved->initFlag = true;
+    glutMainLoop();
+
+    return true;
 }
+
+
 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -128,16 +158,15 @@ bool ENG_API Eng::Base::free()
         return false;
     }
 
-    // Libera il grafo di scena
-    if (reserved->root)
+    if (rootNode)
     {
-        delete reserved->root;
-        reserved->root = nullptr;
+        delete rootNode;
+        rootNode = nullptr;
     }
 
-    // Fatto:
-    std::cout << "[<] Engine deinitialized" << std::endl;
-    reserved->initFlag = false;
+    currentCamera = nullptr;
+
+    std::cout << "[engine deinitialized]" << std::endl;
     return true;
 }
 
@@ -148,13 +177,18 @@ bool ENG_API Eng::Base::free()
  */
 void Eng::Base::renderScene()
 {
-    if (!currentCamera || !rootNode)
-    {
-        std::cerr << "[error] Scene or camera not initialized!" << std::endl;
-        return;
+    // Pulizia del buffer colore e del buffer profondità
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    // Passa attraverso il grafo della scena e renderizza
+    if (currentCamera && rootNode) {
+        rootNode->pass(currentCamera->getCameraMatrix(), glm::mat4(1.0f));
     }
 
-    // Passare la matrice della camera al nodo radice:
-    rootNode->pass(currentCamera->getCameraMatrix());
+    // Scambia i buffer per visualizzare il risultato
+    glutSwapBuffers();
 }
+
+
+
 

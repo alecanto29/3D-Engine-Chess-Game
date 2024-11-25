@@ -1,6 +1,14 @@
 
 #include "Camera.h"
 #include <iostream>
+#include <GL/freeglut.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+Camera::Camera(const std::string& name, Node* parent, glm::mat4 modelMatrix)
+    : Node({}, parent, modelMatrix) {
+    setName(name);
+}
 
 glm::mat4 Camera::getProjectionMatrix() const {
    return projectionMatrix;
@@ -20,6 +28,7 @@ void Camera::render(const glm::mat4& finalMatrix){
     // La logica di rendering per la camera potrebbe essere diversa, perché la camera non è un oggetto visibile.
     std::cout << "Configurazione della Camera con matrice combinata" << std::endl;
 
+    glLoadMatrixf(glm::value_ptr(projectionMatrix));
     // Se vuoi aggiornare le impostazioni della vista o fare operazioni di visualizzazione,
     // usa la matrice `combinedMat` per configurare la camera.
     // Ad esempio:

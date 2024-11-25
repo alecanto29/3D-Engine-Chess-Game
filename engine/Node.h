@@ -16,7 +16,6 @@ public:
 
 	//costruttore e distruttore
 	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
-	Node() = default;
 	virtual ~Node() = default;
 
 	void pass(const glm::mat4& viewMat, const glm::mat4& modelMat);

@@ -12,8 +12,14 @@
 // #INCLUDE //
 //////////////
 
-   // C/C++:         
-   #include <memory> 
+#include "Node.h"
+#include "Mesh.h"
+#include "Camera.h"
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+
+// C/C++:         
+#include <memory> 
 
 
 
@@ -69,44 +75,39 @@ namespace Eng {
 /**
  * @brief Base engine main class. This class is a singleton.
  */
-class ENG_API Base final
-{
-//////////
-public: //
-//////////	      
+    class ENG_API Base final
+    {
+
+    public:
 
     // Membri per la scena:
     Node* rootNode;       // Nodo radice della scena
     Camera* currentCamera; // Camera attuale
 
-   // Const/dest:
-    Base() : rootNode(nullptr), currentCamera(nullptr) {} // Costruttore privato per Singleton
-    ~Base() { free(); } // Assicurati di liberare risorse
+    // Operators:
+    void operator=(Base const&) = delete;
 
-   // Operators:
-   void operator=(Base const &) = delete;
+    // Singleton:
+    static Base& getInstance();
 
-   // Singleton:
-   static Base &getInstance();
+    // Init/free:
+    bool init(int argc, char* argv[]);
+    bool free();
 
-   // Init/free:
-   bool init();
-   bool free();   
-
-   void renderScene();
+    void renderScene();
 
 
-///////////
-private: //
-///////////	
 
-   // Reserved:
-   struct Reserved;
-   std::unique_ptr<Reserved> reserved;
-
-   // Const/dest:
-   Base();
-};
+    private:
+        
+    // Const/dest:
+    Base(); // Costruttore privato per Singleton
+    ~Base(); // Assicurati di liberare risorse
+        
+    // Reserved:
+    struct Reserved;
+    std::unique_ptr<Reserved> reserved;
+    };
 
 }; // end of namespace Eng::
 

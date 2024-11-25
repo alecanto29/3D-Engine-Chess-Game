@@ -37,7 +37,8 @@ int main(int argc, char *argv[])
 
    // Init engine:
    Eng::Base &eng = Eng::Base::getInstance();
-   eng.init();
+
+   eng.init(argc, argv);
 
    eng.renderScene();
 
