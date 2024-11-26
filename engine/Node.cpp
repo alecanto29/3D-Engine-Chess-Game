@@ -13,13 +13,13 @@ Node::Node(std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 m
 al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
 a tutta la composizione*/
 void Node::pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix) {
-    glm::mat4 combinedMat = cameraMatrix * (parentMatrix * localMatrix);
+    glm::mat4 worldMatrix = parentMatrix * getLocalMatrix();
 
-    this->render(combinedMat);
+    this->render(cameraMatrix * worldMatrix);
     
     for (const auto& child : getChildren()) {
         if (child) {
-            child->pass(cameraMatrix, combinedMat);
+            child->pass(cameraMatrix, worldMatrix);
         }
     }
 }

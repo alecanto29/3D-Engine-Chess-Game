@@ -96,6 +96,8 @@ namespace Eng {
 
     void renderScene();
 
+    void reshapeWindow(int width, int height);
+
 
 
     private:

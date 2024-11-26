@@ -36,10 +36,10 @@ void Camera::render(const glm::mat4& finalMatrix){
 }
 
 // ritorna l'inversa della matrice di worldCoordinates del nodo parent
-glm::mat4 Camera::getCameraMatrix() const{
+glm::mat4 Camera::getCameraMatrix() const {
     if (getParent()) {
-        return glm::inverse(getParent() ->getWorldMatrix()) * projectionMatrix;
+        // Calcola la matrice di vista inversa
+        return glm::inverse(getParent()->getWorldMatrix());
     }
-    return glm::mat4(1.0f); // Ritorna una matrice identità se non ha un parent
-
+    return glm::mat4(1.0f); // Matrice identità se non c'è un parent
 }

@@ -11,15 +11,15 @@
 // #INCLUDE //
 //////////////
 
-   // Main include:
-    #include "engine.h"
-   
-   // C/C++:
-   #include <iostream>   
-   #include <source_location>
+// Main include:
+#include "engine.h"
+
+// C/C++:
+#include <iostream>   
+#include <source_location>
 #include <GL/freeglut.h>
 #include <glm/glm.hpp>
-#include <glm/gtc/type_ptr.hpp>
+
 
 
 /////////////////////////
@@ -114,6 +114,7 @@ bool ENG_API Eng::Base::init(int argc, char* argv[])
     glEnable(GL_DEPTH_TEST);
     glViewport(0, 0, 800, 600);
 
+
     ///////////////////////
     // Creazione della scena
     ///////////////////////
@@ -121,16 +122,23 @@ bool ENG_API Eng::Base::init(int argc, char* argv[])
     currentCamera = new Camera("MainCamera", rootNode, glm::mat4(1.0f));
     currentCamera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);
 
-    auto mesh = new Mesh("MeshNode", rootNode, glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
-    rootNode->addChild(mesh);
+    auto mesh = new Mesh("MeshNode", rootNode, glm::mat4(1.0f));
     mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
+    rootNode->addChild(mesh);
 
     ///////////////////////
     // Callback di Rendering
     ///////////////////////
     glutDisplayFunc([]() {
         Eng::Base::getInstance().renderScene();
-    });
+        // Richiede un nuovo frame
+        });
+
+    glutReshapeFunc([](int width, int height) {
+        Eng::Base::getInstance().reshapeWindow(width, height);
+        });
+
+
 
     ///////////////////////
     // Avvia il loop principale di FreeGLUT
@@ -175,14 +183,18 @@ bool ENG_API Eng::Base::free()
  * Render the scene.
  * @param cameraMatrix Camera transformation matrix
  */
-void Eng::Base::renderScene()
-{
-    // Pulizia del buffer colore e del buffer profondità
+void Eng::Base::renderScene() {
+    // Pulizia del buffer colore e profondità
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    // Passa attraverso il grafo della scena e renderizza
+    // Calcola le matrici di vista e proiezione della camera corrente
     if (currentCamera && rootNode) {
-        rootNode->pass(currentCamera->getCameraMatrix(), glm::mat4(1.0f));
+        glm::mat4 projectionMatrix = currentCamera->getProjectionMatrix();
+        glm::mat4 viewMatrix = currentCamera->getCameraMatrix();
+
+
+        // Passa attraverso il grafo della scena e renderizza ogni nodo
+        rootNode->pass(projectionMatrix * viewMatrix, glm::mat4(1.0f));
     }
 
     // Scambia i buffer per visualizzare il risultato
@@ -191,4 +203,17 @@ void Eng::Base::renderScene()
 
 
 
+void Eng::Base::reshapeWindow(int width, int height) {
+    if (height == 0) height = 1; // Evita divisioni per zero
 
+    // Aggiorna il viewport
+    glViewport(0, 0, width, height);
+
+    // Calcola il nuovo rapporto d'aspetto
+    float aspectRatio = static_cast<float>(width) / static_cast<float>(height);
+
+    // Aggiorna la matrice di proiezione della camera
+    if (currentCamera) {
+        currentCamera->setPerspective(45.0f, aspectRatio, 0.1f, 100.0f);
+    }
+}

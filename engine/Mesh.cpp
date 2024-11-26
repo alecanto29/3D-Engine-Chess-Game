@@ -2,6 +2,7 @@
 #include "Mesh.h"
 #include <GL/freeglut.h>
 #include <iostream>
+#include <glm/gtc/type_ptr.hpp>
 
 Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix)
     : Node({}, parent, localMatrix) { // Chiamata al costruttore di Node
@@ -9,78 +10,52 @@ Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix)
 }
 
 void Mesh::render(const glm::mat4& finalMatrix) {
-    std::cout << "sono dentro render mesh" << std::endl;
+    std::cout << "Sono dentro render mesh" << std::endl;
+
+    // Vertici del cubo
     glm::vec3 vertices[] = {
-        // Vertici frontali
+        // Faccia frontale
         glm::vec3(-0.5f, -0.5f,  0.5f), // 0
-        glm::vec3(0.5f, -0.5f,  0.5f), // 1
-        glm::vec3(0.5f,  0.5f,  0.5f), // 2
+        glm::vec3(0.5f, -0.5f,  0.5f),  // 1
+        glm::vec3(0.5f,  0.5f,  0.5f),  // 2
         glm::vec3(-0.5f,  0.5f,  0.5f), // 3
 
-        // Vertici posteriori
+        // Faccia posteriore
         glm::vec3(-0.5f, -0.5f, -0.5f), // 4
-        glm::vec3(0.5f, -0.5f, -0.5f), // 5
-        glm::vec3(0.5f,  0.5f, -0.5f), // 6
+        glm::vec3(0.5f, -0.5f, -0.5f),  // 5
+        glm::vec3(0.5f,  0.5f, -0.5f),  // 6
         glm::vec3(-0.5f,  0.5f, -0.5f), // 7
     };
-    
+
+    // Indici per creare triangoli
+    unsigned int indices[] = {
+        // Faccia frontale
+        0, 1, 2, 0, 2, 3,
+        // Faccia posteriore
+        4, 5, 6, 4, 6, 7,
+        // Faccia superiore
+        3, 2, 6, 3, 6, 7,
+        // Faccia inferiore
+        0, 1, 5, 0, 5, 4,
+        // Faccia destra
+        1, 5, 6, 1, 6, 2,
+        // Faccia sinistra
+        0, 4, 7, 0, 7, 3
+    };
+
+    // Carica la matrice finale (modello * vista * proiezione) in OpenGL
+    glMatrixMode(GL_MODELVIEW);
+    glLoadMatrixf(glm::value_ptr(finalMatrix));
+
+    // Renderizza il cubo
     glBegin(GL_TRIANGLES);
-
-    // Faccia frontale (2 triangoli)
-    glVertex3f(vertices[0].x, vertices[0].y, vertices[0].z);
-    glVertex3f(vertices[1].x, vertices[1].y, vertices[1].z);
-    glVertex3f(vertices[2].x, vertices[2].y, vertices[2].z);
-
-    glVertex3f(vertices[0].x, vertices[0].y, vertices[0].z);
-    glVertex3f(vertices[2].x, vertices[2].y, vertices[2].z);
-    glVertex3f(vertices[3].x, vertices[3].y, vertices[3].z);
-
-    // Faccia posteriore (2 triangoli)
-    glVertex3f(vertices[4].x, vertices[4].y, vertices[4].z);
-    glVertex3f(vertices[5].x, vertices[5].y, vertices[5].z);
-    glVertex3f(vertices[6].x, vertices[6].y, vertices[6].z);
-
-    glVertex3f(vertices[4].x, vertices[4].y, vertices[4].z);
-    glVertex3f(vertices[6].x, vertices[6].y, vertices[6].z);
-    glVertex3f(vertices[7].x, vertices[7].y, vertices[7].z);
-
-    // Faccia superiore
-    glVertex3f(vertices[3].x, vertices[3].y, vertices[3].z);
-    glVertex3f(vertices[2].x, vertices[2].y, vertices[2].z);
-    glVertex3f(vertices[6].x, vertices[6].y, vertices[6].z);
-
-    glVertex3f(vertices[3].x, vertices[3].y, vertices[3].z);
-    glVertex3f(vertices[6].x, vertices[6].y, vertices[6].z);
-    glVertex3f(vertices[7].x, vertices[7].y, vertices[7].z);
-
-    // Faccia inferiore
-    glVertex3f(vertices[0].x, vertices[0].y, vertices[0].z);
-    glVertex3f(vertices[1].x, vertices[1].y, vertices[1].z);
-    glVertex3f(vertices[5].x, vertices[5].y, vertices[5].z);
-
-    glVertex3f(vertices[0].x, vertices[0].y, vertices[0].z);
-    glVertex3f(vertices[5].x, vertices[5].y, vertices[5].z);
-    glVertex3f(vertices[4].x, vertices[4].y, vertices[4].z);
-
-    // Faccia destra
-    glVertex3f(vertices[1].x, vertices[1].y, vertices[1].z);
-    glVertex3f(vertices[5].x, vertices[5].y, vertices[5].z);
-    glVertex3f(vertices[6].x, vertices[6].y, vertices[6].z);
-
-    glVertex3f(vertices[1].x, vertices[1].y, vertices[1].z);
-    glVertex3f(vertices[6].x, vertices[6].y, vertices[6].z);
-    glVertex3f(vertices[2].x, vertices[2].y, vertices[2].z);
-
-    // Faccia sinistra
-    glVertex3f(vertices[0].x, vertices[0].y, vertices[0].z);
-    glVertex3f(vertices[4].x, vertices[4].y, vertices[4].z);
-    glVertex3f(vertices[7].x, vertices[7].y, vertices[7].z);
-
-    glVertex3f(vertices[0].x, vertices[0].y, vertices[0].z);
-    glVertex3f(vertices[7].x, vertices[7].y, vertices[7].z);
-    glVertex3f(vertices[3].x, vertices[3].y, vertices[3].z);
-
+    for (unsigned int i = 0; i < sizeof(indices) / sizeof(unsigned int); i++) {
+        glm::vec3 vertex = vertices[indices[i]];
+        glColor3f((vertex.x + 0.5f), (vertex.y + 0.5f), (vertex.z + 0.5f));
+        glVertex3f(vertex.x, vertex.y, vertex.z);
+    }
     glEnd();
-    std::cout << "Rendering Mesh con matrice combinata" << std::endl;
+
+    std::cout << "Rendering Mesh completato con matrice combinata" << std::endl;
 
 }
