@@ -19,8 +19,9 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 // C/C++:         
-#include <memory> 
-
+#include <memory>
+#include <iostream>
+#include <string>
 
 
 /////////////
@@ -75,7 +76,7 @@ namespace Eng {
 /**
  * @brief Base engine main class. This class is a singleton.
  */
-    class ENG_API Base final
+    class ENG_API MVsio final
     {
 
     public:
@@ -85,26 +86,36 @@ namespace Eng {
     Camera* currentCamera; // Camera attuale
 
     // Operators:
-    void operator=(Base const&) = delete;
+    void operator=(MVsio const&) = delete;
 
     // Singleton:
-    static Base& getInstance();
+    static MVsio& getInstance();
 
-    // Init/free:
+    // main functions:
     bool init(int argc, char* argv[]);
+    Node* load(std::string path);
+    void renderScene(Node* scene);
+    bool swapAndLoop();
     bool free();
 
-    void renderScene();
-
-    void reshapeWindow(int width, int height);
-
-
+    // callbacks functions:
+    static void displayCallback();
+    static void reshapeCallback(int width, int height);
+    static void keyboardCallback(unsigned char key, int mouseX, int mouseY);
 
     private:
-        
+
+        int windowId;
+
     // Const/dest:
-    Base(); // Costruttore privato per Singleton
-    ~Base(); // Assicurati di liberare risorse
+    MVsio(); // Costruttore privato per Singleton
+    ~MVsio(); // Assicurati di liberare risorse
+
+    // openGL:
+    bool initOpenGL();
+
+    // freeGlut:
+    bool initFreeGlut(int argc, char* argv[]);
         
     // Reserved:
     struct Reserved;

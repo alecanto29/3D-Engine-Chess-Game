@@ -25,14 +25,8 @@ void Camera::setOrthographic(float left, float right, float bottom, float top,
 }
 
 void Camera::render(const glm::mat4& finalMatrix){
-    // La logica di rendering per la camera potrebbe essere diversa, perché la camera non è un oggetto visibile.
-    std::cout << "Configurazione della Camera con matrice combinata" << std::endl;
-
+    std::cout << "Configurazione della Camera" << std::endl;
     glLoadMatrixf(glm::value_ptr(projectionMatrix));
-    // Se vuoi aggiornare le impostazioni della vista o fare operazioni di visualizzazione,
-    // usa la matrice `combinedMat` per configurare la camera.
-    // Ad esempio:
-    // viewMatrix = glm::inverse(combinedMat);
 }
 
 // ritorna l'inversa della matrice di worldCoordinates del nodo parent

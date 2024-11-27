@@ -45,6 +45,7 @@ void Mesh::render(const glm::mat4& finalMatrix) {
 
     // Carica la matrice finale (modello * vista * proiezione) in OpenGL
     glMatrixMode(GL_MODELVIEW);
+    // Carica la matrice nel contesto OpenGL:
     glLoadMatrixf(glm::value_ptr(finalMatrix));
 
     // Renderizza il cubo

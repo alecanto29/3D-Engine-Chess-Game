@@ -35,12 +35,15 @@ int main(int argc, char *argv[])
    std::cout << "Client application example, A. Peternier (C) SUPSI" << std::endl;
    std::cout << std::endl;
 
-   // Init engine:
-   Eng::Base &eng = Eng::Base::getInstance();
+   Eng::MVsio &eng = Eng::MVsio::getInstance();
 
+   // Init engine:
    eng.init(argc, argv);
 
-   eng.renderScene();
+   Node* scene = eng.load("path to 3D file");
+   eng.renderScene(scene);
+
+   eng.swapAndLoop();
 
    // Release engine:
    eng.free();
