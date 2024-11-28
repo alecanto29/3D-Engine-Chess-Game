@@ -15,6 +15,8 @@
 #include "Node.h"
 #include "Mesh.h"
 #include "Camera.h"
+#include "List.h"
+
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
@@ -106,6 +108,9 @@ namespace Eng {
     private:
 
         int windowId;
+
+        //List class
+        List nodeList;
 
     // Const/dest:
     MVsio(); // Costruttore privato per Singleton

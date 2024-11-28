@@ -5,6 +5,7 @@
 #include <glm/glm.hpp>
 
 #include "Object.h"
+#include "List.h"
 
 class Node : public Object {
 private:
@@ -18,7 +19,7 @@ public:
 	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
 	virtual ~Node() = default;
 
-	void pass(const glm::mat4& viewMat, const glm::mat4& modelMat);
+	void pass(const glm::mat4& viewMat, const glm::mat4& modelMat, List list);
 
 	virtual void render(const glm::mat4& finalMatrix);
 	/////////////////////

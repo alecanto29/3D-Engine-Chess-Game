@@ -14,6 +14,7 @@
 // Main include:
 #include "engine.h"
 
+
 // C/C++:
 #include <iostream>   
 #include <source_location>
@@ -111,6 +112,12 @@ Node* Eng::MVsio::load(std::string path)
     root->addChild(mesh);
     root->addChild(camera);
 
+    root->pass(camera->getProjectionMatrix() * camera->getCameraMatrix(), glm::mat4(1.0f), nodeList);
+
+    //nodeList.addElement(root);
+    //nodeList.addElement(camera);
+    //nodeList.addElement(mesh);
+
     return root;
 }
 
@@ -119,13 +126,16 @@ void Eng::MVsio::renderScene(Node* scene) {
     rootNode = scene;
     currentCamera = dynamic_cast<Camera*>(rootNode->findByName("MainCamera"));
 
+
     // Calcola le matrici di vista e proiezione della camera corrente
     if (currentCamera && rootNode) {
-        glm::mat4 projectionMatrix = currentCamera->getProjectionMatrix();
-        glm::mat4 viewMatrix = currentCamera->getCameraMatrix();
+          glm::mat4 projectionMatrix = currentCamera->getProjectionMatrix();
+          glm::mat4 viewMatrix = currentCamera->getCameraMatrix();
 
-        // Passa attraverso il grafo della scena e renderizza ogni nodo
-        rootNode->pass(projectionMatrix * viewMatrix, glm::mat4(1.0f));
+        // Usa il metodo render per eseguire il rendering finale
+          //rootNode->pass(projectionMatrix * viewMatrix, glm::mat4(1.0f));
+          //rootNode->render(projectionMatrix * viewMatrix);
+          nodeList.render(projectionMatrix * viewMatrix);
     }
 }
 

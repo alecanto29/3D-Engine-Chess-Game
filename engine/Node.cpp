@@ -12,14 +12,15 @@ Node::Node(std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 m
 /*Il metodo pass aggiorna le matrici di tutti i nodi direttamente collegati
 al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
 a tutta la composizione*/
-void Node::pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix) {
+void Node::pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix, List list) {
     glm::mat4 worldMatrix = parentMatrix * getLocalMatrix();
 
     this->render(cameraMatrix * worldMatrix);
     
     for (const auto& child : getChildren()) {
         if (child) {
-            child->pass(cameraMatrix, worldMatrix);
+           list.addElement(child);
+            child->pass(cameraMatrix, worldMatrix, list);
         }
     }
 }
