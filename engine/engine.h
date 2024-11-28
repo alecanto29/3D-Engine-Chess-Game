@@ -12,9 +12,16 @@
 // #INCLUDE //
 //////////////
 
-   // C/C++:         
-   #include <memory> 
+#include "Node.h"
+#include "Mesh.h"
+#include "Camera.h"
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
+// C/C++:         
+#include <memory>
+#include <iostream>
+#include <string>
 
 
 /////////////
@@ -69,38 +76,51 @@ namespace Eng {
 /**
  * @brief Base engine main class. This class is a singleton.
  */
-class ENG_API Base final
-{
-//////////
-public: //
-//////////	      
+    class ENG_API MVsio final
+    {
 
-   // Const/dest:
-   Base(Base const &) = delete;
-   ~Base();
+    public:
 
-   // Operators:
-   void operator=(Base const &) = delete;
+    // Membri per la scena:
+    Node* rootNode;       // Nodo radice della scena
+    Camera* currentCamera; // Camera attuale
 
-   // Singleton:
-   static Base &getInstance();
+    // Operators:
+    void operator=(MVsio const&) = delete;
 
-   // Init/free:
-   bool init();
-   bool free();   
+    // Singleton:
+    static MVsio& getInstance();
 
+    // main functions:
+    bool init(int argc, char* argv[]);
+    Node* load(std::string path);
+    void renderScene(Node* scene);
+    bool swapAndLoop();
+    bool free();
 
-///////////
-private: //
-///////////	
+    // callbacks functions:
+    static void displayCallback();
+    static void reshapeCallback(int width, int height);
+    static void keyboardCallback(unsigned char key, int mouseX, int mouseY);
 
-   // Reserved:
-   struct Reserved;
-   std::unique_ptr<Reserved> reserved;
+    private:
 
-   // Const/dest:
-   Base();
-};
+        int windowId;
+
+    // Const/dest:
+    MVsio(); // Costruttore privato per Singleton
+    ~MVsio(); // Assicurati di liberare risorse
+
+    // openGL:
+    bool initOpenGL();
+
+    // freeGlut:
+    bool initFreeGlut(int argc, char* argv[]);
+        
+    // Reserved:
+    struct Reserved;
+    std::unique_ptr<Reserved> reserved;
+    };
 
 }; // end of namespace Eng::
 

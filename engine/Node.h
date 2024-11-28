@@ -1,0 +1,48 @@
+#pragma once
+
+#include <vector>
+#include <string>
+#include <glm/glm.hpp>
+
+#include "Object.h"
+
+class Node : public Object {
+private:
+	std::vector<Node*> children; // lista di puntatori ai nodi
+	Node* parent; // puntatore al nodo padre
+	glm::mat4 localMatrix;
+
+public:
+
+	//costruttore e distruttore
+	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
+	virtual ~Node() = default;
+
+	void pass(const glm::mat4& viewMat, const glm::mat4& modelMat);
+
+	virtual void render(const glm::mat4& finalMatrix);
+	/////////////////////
+	// Getter e setter //
+    /////////////////////
+
+	glm::mat4 getWorldMatrix() const;
+
+	glm::mat4 getLocalMatrix() const;
+	void setLocalMatrix(const glm::mat4& newModelMatrix);
+
+	Node* getChild(int posizione) const; 
+	void addChild(Node* child);
+	void removeChild(Node* nodeToRemove);
+
+	unsigned int getNumberOfChild() const;
+
+	const std::vector<Node*>& getChildren() const;
+	void setChildren(const std::vector<Node*>& newChildren);
+
+	Node* getParent() const;
+	void setParent(Node* newParent);
+
+	Node* findByName(const std::string& name);
+
+
+};

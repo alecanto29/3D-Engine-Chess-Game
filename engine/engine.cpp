@@ -11,12 +11,15 @@
 // #INCLUDE //
 //////////////
 
-   // Main include:
-   #include "engine.h"
-   
-   // C/C++:
-   #include <iostream>   
-   #include <source_location>
+// Main include:
+#include "engine.h"
+
+// C/C++:
+#include <iostream>   
+#include <source_location>
+#include <GL/freeglut.h>
+#include <glm/glm.hpp>
+
 
 
 /////////////////////////
@@ -26,16 +29,18 @@
 /**
  * @brief Base class reserved structure (using PIMPL/Bridge design pattern https://en.wikipedia.org/wiki/Opaque_pointer).
  */
-struct Eng::Base::Reserved
+struct Eng::MVsio::Reserved
 {
    // Flags:
    bool initFlag;
    
+   //Root of thea scene graph:
+   Node* root;
 
    /**
     * Constructor.
     */
-   Reserved() : initFlag{ false } 
+   Reserved() : initFlag{ false }, root(nullptr)
    {}
 };
 
@@ -45,83 +50,230 @@ struct Eng::Base::Reserved
 // BODY OF CLASS Base //
 ////////////////////////
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Constructor.
- */
-ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
+// Constructor
+ENG_API Eng::MVsio::MVsio() : reserved(std::make_unique<Eng::MVsio::Reserved>())
 {  
 #ifdef _DEBUG   
    std::cout << "[+] " << std::source_location::current().function_name() << " invoked" << std::endl;
 #endif
 }
 
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Destructor.
- */
-ENG_API Eng::Base::~Base()
+// Destructor
+ENG_API Eng::MVsio::~MVsio()
 {
+ free();
 #ifdef _DEBUG
    std::cout << "[-] " << std::source_location::current().function_name() << " invoked" << std::endl;
 #endif
 }
 
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Gets a reference to the (unique) singleton instance.
- * @return reference to singleton instance
- */
-Eng::Base ENG_API &Eng::Base::getInstance()
+// Singleton instance
+Eng::MVsio ENG_API &Eng::MVsio::getInstance()
 {
-   static Base instance;
+   static MVsio instance;
    return instance;
 }
 
+////////////////////
+// Main functions ///////////////////////////////////
+////////////////////
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Init internal components. 
- * @return TF
- */
-bool ENG_API Eng::Base::init()
+bool ENG_API Eng::MVsio::init(int argc, char* argv[])
 {
-   // Already initialized?
-   if (reserved->initFlag)
-   {
-      std::cout << "ERROR: engine already initialized" << std::endl;
-      return false;
-   }
+    std::cout << "[DEBUG] I'm inside init function" << std::endl;
 
-   // Here you can initialize most of the graphics engine's dependencies and default settings...
-   
-   // Done:
-   std::cout << "[>] " << LIB_NAME << " initialized" << std::endl;
-   reserved->initFlag = true;
-   return true;
+    //inizializzazione FreeGlut
+    initFreeGlut(argc, argv);
+
+    // configurazione OpenGL
+    initOpenGL();
+
+    // Callback di Rendering
+    glutDisplayFunc(displayCallback);
+    glutReshapeFunc(reshapeCallback);
+    glutKeyboardFunc(keyboardCallback);
+
+    std::cout << "[DEBUG] I'm over the callback functions" << std::endl;
+
+    return true;
+}
+
+Node* Eng::MVsio::load(std::string path)
+{
+    Node* root = new Node({}, nullptr, glm::mat4(1.0f));
+    Camera* camera = new Camera("MainCamera", root, glm::mat4(1.0f));
+    camera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);
+
+    Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f));
+    mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
+
+    root->addChild(mesh);
+    root->addChild(camera);
+
+    return root;
+}
+
+void Eng::MVsio::renderScene(Node* scene) {
+
+    rootNode = scene;
+    currentCamera = dynamic_cast<Camera*>(rootNode->findByName("MainCamera"));
+
+    // Calcola le matrici di vista e proiezione della camera corrente
+    if (currentCamera && rootNode) {
+        glm::mat4 projectionMatrix = currentCamera->getProjectionMatrix();
+        glm::mat4 viewMatrix = currentCamera->getCameraMatrix();
+
+        // Passa attraverso il grafo della scena e renderizza ogni nodo
+        rootNode->pass(projectionMatrix * viewMatrix, glm::mat4(1.0f));
+    }
+}
+
+bool Eng::MVsio::swapAndLoop() {
+    // Scambia i buffer per visualizzare il risultato
+    glutSwapBuffers();
+    glutMainLoop();
+
+    std::cout << "[DEBUG] I've set up the glut main loop function" << std::endl;
+
+    return true;
 }
 
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Free internal components.
- * @return TF
- */
-bool ENG_API Eng::Base::free()
+bool ENG_API Eng::MVsio::free()
 {
-   // Not initialized?
-   if (!reserved->initFlag)
-   {
-      std::cout << "ERROR: engine not initialized" << std::endl;
-      return false;
-   }
+    // Non inizializzato?
+    if (!reserved->initFlag)
+    {
+        std::cout << "ERROR: engine not initialized" << std::endl;
+        return false;
+    }
 
-   // Here you can properly dispose of any allocated resource (including third-party dependencies)...
+    if (rootNode)
+    {
+        delete rootNode;
+        rootNode = nullptr;
+    }
 
-   // Done:
-   std::cout << "[<] " << LIB_NAME << " deinitialized" << std::endl;
-   reserved->initFlag = false;
-   return true;
+    currentCamera = nullptr;
+
+    std::cout << "[engine deinitialized]" << std::endl;
+    return true;
+}
+
+////////////
+// OpenGL ////////////////////////////////
+////////////
+
+bool Eng::MVsio::initOpenGL()
+{
+    glClearColor(0.2f, 0.3f, 0.4f, 1.0f);
+    // Pulizia del buffer colore e profondità
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glEnable(GL_DEPTH_TEST);
+    glViewport(0, 0, 800, 600);
+
+    std::cout << "[DEBUG] I've configured the OpenGL context" << std::endl;
+
+    return true;
+}
+
+
+//////////////
+// FreeGlut //////////////////////////////
+//////////////
+
+bool Eng::MVsio::initFreeGlut(int argc, char* argv[])
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
+    glutInitWindowSize(800, 600);
+    glutInitWindowPosition(100, 100);
+    windowId = glutCreateWindow("FreeGLUT Example - Engine Window");
+    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
+
+    std::cout << "[DEBUG] I've inizialized FreeGlut" << std::endl;
+
+    return true;
+}
+
+///////////////
+// Callbacks ///////////////////////////
+///////////////
+
+void Eng::MVsio::displayCallback() {
+    // Ottieni l'istanza del singleton
+    MVsio& engine = getInstance();
+
+    // Pulisci i buffer colore e profondità
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    // Usa i metodi di istanza per il rendering
+    if (engine.rootNode) {
+        engine.renderScene(engine.rootNode);
+    }
+
+    glutSwapBuffers();
+}
+
+void Eng::MVsio::reshapeCallback(int width, int height) {
+    // Ottieni l'istanza del singleton
+    MVsio& engine = getInstance();
+
+    if (height == 0) height = 1; // Evita divisioni per zero
+
+    // Aggiorna il viewport
+    glViewport(0, 0, width, height);
+    glMatrixMode(GL_PROJECTION);
+
+    // Aggiorna la matrice di proiezione della camera
+    if (engine.currentCamera) {
+        // Calcola il nuovo rapporto d'aspetto
+        float aspectRatio = static_cast<float>(width) / static_cast<float>(height);
+        engine.currentCamera->setPerspective(45.0f, aspectRatio, 0.1f, 100.0f);
+    }
+    glMatrixMode(GL_MODELVIEW);
+
+    // Forza un ridisegno dopo il ridimensionamento
+    glutPostRedisplay();
+}
+
+void Eng::MVsio::keyboardCallback(unsigned char key, int mouseX, int mouseY) {
+    MVsio& engine = getInstance();
+
+    // Recupera il nodo del cubo (puoi usare un nome predefinito o direttamente il puntatore)
+    static Node* cubeNode = Eng::MVsio::getInstance().rootNode->findByName("MeshNode");
+
+    if (!cubeNode) {
+        std::cerr << "Cube node not found!" << std::endl;
+        return;
+    }
+
+    // Modifica della matrice del cubo
+    glm::mat4 transform = cubeNode->getLocalMatrix();
+
+    std::cout << "Key pressed: " << key << std::endl;
+
+    switch (key) {
+    case 'a': // Rotazione a sinistra
+        transform = glm::rotate(transform, glm::radians(-5.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+        break;
+    case 'd': // Rotazione a destra
+        transform = glm::rotate(transform, glm::radians(5.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+        break;
+    case 'w': // Rotazione verso l'alto
+        transform = glm::rotate(transform, glm::radians(-5.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+        break;
+    case 's': // Rotazione verso il basso
+        transform = glm::rotate(transform, glm::radians(5.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+        break;
+    default:
+        return; // Nessuna azione per altri tasti
+    }
+
+    // Aggiorna la matrice locale del cubo
+    cubeNode->setLocalMatrix(transform);
+
+    // Forza il rendering di un nuovo frame
+    glutPostWindowRedisplay(engine.windowId);
 }

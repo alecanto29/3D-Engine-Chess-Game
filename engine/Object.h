@@ -1,0 +1,30 @@
+#pragma once
+
+#include <string>
+#include <glm/glm.hpp>
+
+class Object {
+	unsigned int id;
+	std::string name;
+
+public:
+
+	Object() = default;
+
+	//costruttore e distruttore
+	Object(std::string name);
+	virtual ~Object() = default;
+
+	virtual void render(const glm::mat4& finalMatrix) = 0;
+
+	// Genera ID univoci per ogni oggetto
+	static unsigned int idGenerator();
+
+	//getters e setters
+	unsigned int getID() const;
+
+	std::string getName() const;
+	void setName(std::string name);
+
+
+};
