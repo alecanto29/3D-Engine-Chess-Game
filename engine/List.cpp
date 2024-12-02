@@ -4,19 +4,47 @@ List::List() {
    std::cout << "Lista creata. Nessun nodo iniziale." << std::endl;
 }
 
-void List::pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix) {
-   for (auto& node : nodeList) {
-      if (node) {
-         node->pass(cameraMatrix, parentMatrix); // Chiama il metodo pass del nodo
-      }
-   }
-}
+/*Il metodo pass aggiorna le matrici di tutti i nodi direttamente collegati
+al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
+a tutta la composizione*/
+void List::pass(Node* root) {
+      
+   // Verifica se il nodo root è valido
+   if (root == nullptr) return;
 
-void List::render(const glm::mat4& finalMatrix) {
+   //aggiorno la matrice in world coordinates
+   root->setWorldMatrix(root->getParent()->getWorldMatrix() * root->getLocalMatrix());
+
+   // Aggiungi il nodo corrente alla lista se non è una luce
+   /*
+   if (dynamic_cast<Light*>(root) == nullptr) {
+      nodeList.push_back(root);
+   }
+   else {
+      nodeList.push_front(root);
+   }
+
+   */
+
+   nodeList.push_back(root); //TEST
+
+   // Scorri ricorsivamente i figli del nodo corrente
+   for (Node* child : root->getChildren()) {
+      pass(child);  // Chiamata ricorsiva per ciascun figlio
+   }
+
+ }
+
+
+void List::render(glm::mat4 invMatrix) {
+
    for (auto& node : nodeList) {
+
+      glm::mat4 finalMatrix = invMatrix * node->getWorldMatrix();
+
       if (node) {
          std::cout << "ho trovato un %s" << node->getName() << " nella lista" << std::endl;
-         node->render(finalMatrix * node->getWorldMatrix()); // Chiama il metodo render del nodo
+         node->render(finalMatrix); // Chiama il metodo render del nodo
       }
    }
 }

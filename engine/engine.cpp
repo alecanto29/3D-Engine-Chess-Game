@@ -112,11 +112,7 @@ Node* Eng::MVsio::load(std::string path)
     root->addChild(mesh);
     root->addChild(camera);
 
-    root->pass(camera->getProjectionMatrix() * camera->getCameraMatrix(), glm::mat4(1.0f), nodeList);
-
-    //nodeList.addElement(root);
-    //nodeList.addElement(camera);
-    //nodeList.addElement(mesh);
+    nodeList.pass(root);
 
     return root;
 }

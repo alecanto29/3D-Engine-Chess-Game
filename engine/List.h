@@ -2,11 +2,13 @@
 
 #include "Object.h"
 #include "Node.h"
+#include "Camera.h"
 
 // Librerie C++
 #include <vector>
 #include <string>
 #include <iostream>
+#include <list>
 
 /**
  * Classe List: una collezione di puntatori a oggetti `Node`.
@@ -19,8 +21,8 @@ public:
    List();
 
    // Render e Pass
-   void render(const glm::mat4& finalMatrix);
-   void pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix);
+   void render(glm::mat4 invMatrix);
+   void pass(Node* root);
 
    /**
     * Aggiunge un elemento alla lista.
@@ -51,5 +53,5 @@ private:
    /**
     * Lista di puntatori ai nodi.
     */
-   std::vector<Node*> nodeList;
+   std::list<Node*> nodeList;
 };
