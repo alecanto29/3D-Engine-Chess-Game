@@ -8,16 +8,9 @@ List::List() {
 al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
 a tutta la composizione*/
 
-// Aggiungi il nodo corrente alla lista se non è una luce
-   /*
-   if (dynamic_cast<Light*>(root) == nullptr) {
-      nodeList.push_back(root);
-   }
-   else {
-      nodeList.push_front(root);
-   }
 
-   */
+
+ 
 
    /*Il metodo pass aggiorna le matrici di tutti i nodi direttamente collegati
    al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
@@ -35,34 +28,34 @@ void List::pass(Node* root) {
    // Aggiorna la matrice del mondo del nodo corrente
    root->setWorldMatrix(parentWorldMatrix * root->getLocalMatrix());
 
-   // Aggiungi il nodo corrente alla lista
-   nodeList.push_back(root);
+   // Aggiungi il nodo corrente alla lista se non è una luce
+   if (dynamic_cast<Light*>(root) == nullptr) {
+       nodeList.push_back(root);
+   }
+   else {
+       nodeList.push_front(root);
+   }
 
    // Processa ricorsivamente i figli del nodo corrente
    for (Node* child : root->getChildren()) {
       if (child) { // Verifica che il puntatore sia valido
+          if (dynamic_cast<Camera*>(child) != nullptr) {
+              continue;
+          }
          pass(child); // Chiamata ricorsiva
       }
    }
 }
 
-
-
-
-
 void List::render(const glm::mat4& camera) {
 
    for (auto& node : nodeList) {
-
-      glm::mat4 finalMatrix = camera * node->getWorldMatrix();
-
       if (node) {
+          glm::mat4 finalMatrix = camera * node->getWorldMatrix();
          node->render(finalMatrix); // Chiama il metodo render del nodo
       }
    }
 }
-
-
 
 
 // Aggiunge un elemento alla lista

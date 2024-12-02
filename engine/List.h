@@ -3,6 +3,7 @@
 #include "Object.h"
 #include "Node.h"
 #include "Camera.h"
+#include "Light.h"
 
 // Librerie C++
 #include <vector>

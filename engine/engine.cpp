@@ -109,8 +109,11 @@ Node* Eng::MVsio::load(std::string path)
     Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f));
     mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f)));
 
+    Light* light = new Light("MainLight", root, 0);
+
     root->addChild(mesh);
     root->addChild(camera);
+    root->addChild(light);
 
     nodeList.pass(root);
 
@@ -122,16 +125,13 @@ void Eng::MVsio::renderScene(Node* scene) {
     rootNode = scene;
     currentCamera = dynamic_cast<Camera*>(rootNode->findByName("MainCamera"));
 
-
     // Calcola le matrici di vista e proiezione della camera corrente
     if (currentCamera && rootNode) {
-          glm::mat4 projectionMatrix = currentCamera->getProjectionMatrix();
           glm::mat4 viewMatrix = currentCamera->getCameraMatrix();
 
-        // Usa il metodo render per eseguire il rendering finale
-          //rootNode->pass(projectionMatrix * viewMatrix, glm::mat4(1.0f));
-          //rootNode->render(projectionMatrix * viewMatrix);
-          nodeList.render(projectionMatrix * viewMatrix);
+          
+          currentCamera->render(glm::mat4(1.0f));
+          nodeList.render(viewMatrix);
     }
 }
 
@@ -177,8 +177,12 @@ bool Eng::MVsio::initOpenGL()
     // Pulizia del buffer colore e profondità
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glEnable(GL_DEPTH_TEST);
-    glViewport(0, 0, 800, 600);
+    glEnable(GL_LIGHTING);
+    glEnable(GL_NORMALIZE);
+    glEnable(GL_LIGHT0);
 
+    glViewport(0, 0, 800, 600);
+     
     std::cout << "[DEBUG] I've configured the OpenGL context" << std::endl;
 
     return true;
