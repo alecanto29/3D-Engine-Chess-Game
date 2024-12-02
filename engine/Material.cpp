@@ -1,0 +1,21 @@
+#include "Material.h"
+
+// Costruttore
+Material::Material(
+    const glm::vec4& ambient,
+    const glm::vec4& diffuse,
+    const glm::vec4& specular,
+    const glm::vec4& emissive,
+    float shininessVal)
+    : ambientColor(ambient), diffuseColor(diffuse),
+    specularColor(specular), emissiveColor(emissive),
+    shininess(shininessVal) {}
+
+// Metodo per applicare il materiale
+void Material::applyMaterial() const {
+    glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, &ambientColor[0]);
+    glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, &diffuseColor[0]);
+    glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, &specularColor[0]);
+    glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, &emissiveColor[0]);
+    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, shininess);
+}
