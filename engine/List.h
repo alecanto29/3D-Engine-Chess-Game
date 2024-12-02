@@ -21,7 +21,7 @@ public:
    List();
 
    // Render e Pass
-   void render(glm::mat4 invMatrix);
+   void render(const glm::mat4& finalMatrix);
    void pass(Node* root);
 
    /**

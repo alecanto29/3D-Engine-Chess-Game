@@ -107,7 +107,7 @@ Node* Eng::MVsio::load(std::string path)
     camera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);
 
     Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f));
-    mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)));
+    mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f)));
 
     root->addChild(mesh);
     root->addChild(camera);
