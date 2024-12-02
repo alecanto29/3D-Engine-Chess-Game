@@ -26,7 +26,11 @@ void Camera::setOrthographic(float left, float right, float bottom, float top,
 
 void Camera::render(const glm::mat4& finalMatrix){
     std::cout << "Configurazione della Camera" << std::endl;
+
+    glMatrixMode(GL_PROJECTION);
     glLoadMatrixf(glm::value_ptr(projectionMatrix));
+    glMatrixMode(GL_MODELVIEW);
+
 }
 
 // ritorna l'inversa della matrice di worldCoordinates del nodo parent

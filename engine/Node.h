@@ -6,6 +6,7 @@
 
 #include "Object.h"
 
+
 class Node : public Object {
 private:
 	std::vector<Node*> children; // lista di puntatori ai nodi
@@ -18,7 +19,6 @@ public:
 	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
 	virtual ~Node() = default;
 
-	void pass(const glm::mat4& viewMat, const glm::mat4& modelMat);
 
 	virtual void render(const glm::mat4& finalMatrix);
 	/////////////////////
@@ -26,6 +26,7 @@ public:
     /////////////////////
 
 	glm::mat4 getWorldMatrix() const;
+	void setWorldMatrix(const glm::mat4& newWorldMatrix);
 
 	glm::mat4 getLocalMatrix() const;
 	void setLocalMatrix(const glm::mat4& newModelMatrix);

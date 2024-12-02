@@ -9,20 +9,6 @@
 Node::Node(std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 modelMatrix = glm::mat4(1.0f))
     : children{ std::move(children) }, parent{ parent }, localMatrix{ modelMatrix } {}
 
-/*Il metodo pass aggiorna le matrici di tutti i nodi direttamente collegati
-al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
-a tutta la composizione*/
-void Node::pass(const glm::mat4& cameraMatrix, const glm::mat4& parentMatrix) {
-    glm::mat4 worldMatrix = parentMatrix * getLocalMatrix();
-
-    this->render(cameraMatrix * worldMatrix);
-    
-    for (const auto& child : getChildren()) {
-        if (child) {
-            child->pass(cameraMatrix, worldMatrix);
-        }
-    }
-}
 
 void Node::render(const glm::mat4& finalMatrix) {
     // Implementazione vuota per i nodi generici
@@ -58,6 +44,10 @@ glm::mat4 Node::getWorldMatrix() const {
         return parent->getWorldMatrix() * localMatrix;
     }
     return localMatrix;
+}
+
+void Node::setWorldMatrix(const glm::mat4& newWorldMatrix) {
+   localMatrix = newWorldMatrix;
 }
 
 Node* Node::getChild(int posizione) const {
