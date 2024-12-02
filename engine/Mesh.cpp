@@ -20,7 +20,7 @@ void Mesh::render(const glm::mat4& finalMatrix) {
     // Carica la matrice nel contesto OpenGL:
     glLoadMatrixf(glm::value_ptr(finalMatrix));
 
-    
+    glColor3f(1.0f, 0.0f, 0.0f);
     glutSolidCube(10);
 
     std::cout << "Rendering Mesh completato con matrice combinata" << std::endl;
