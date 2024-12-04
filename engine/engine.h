@@ -96,8 +96,8 @@ namespace Eng {
 
     // main functions:
     bool init(int argc, char* argv[]);
-    Node* load(std::string path);
-    void renderScene(Node* scene);
+    bool load(std::string path);
+    void renderScene();
     bool swapAndLoop();
     bool free();
 

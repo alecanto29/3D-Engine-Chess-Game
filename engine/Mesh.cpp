@@ -12,8 +12,6 @@ Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix)
 void Mesh::render(const glm::mat4& finalMatrix) {
     std::cout << "Sono dentro render mesh" << std::endl;
 
-    
-
     // Carica la matrice finale (modello * vista * proiezione) in OpenGL
     glMatrixMode(GL_MODELVIEW);
 
@@ -21,7 +19,7 @@ void Mesh::render(const glm::mat4& finalMatrix) {
     glLoadMatrixf(glm::value_ptr(finalMatrix));
 
     //glColor3f(1.0f, 0.0f, 0.0f);
-    glutSolidCube(10);
+    glutSolidCube(5);
 
     std::cout << "Rendering Mesh completato con matrice combinata" << std::endl;
 

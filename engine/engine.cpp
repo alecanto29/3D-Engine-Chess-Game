@@ -100,37 +100,35 @@ bool ENG_API Eng::MVsio::init(int argc, char* argv[])
     return true;
 }
 
-Node* Eng::MVsio::load(std::string path)
+bool Eng::MVsio::load(std::string path)
 {
     Node* root = new Node({}, nullptr, glm::mat4(1.0f));
+    rootNode = root;
+
     Camera* camera = new Camera("MainCamera", root, glm::mat4(1.0f));
     camera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);
+    currentCamera = camera;
 
     Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f));
     mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f)));
 
-    Light* light = new Light("MainLight", root, 0);
+    Mesh* mesh2 = new Mesh("secondoCubo", mesh, glm::mat4(1.0f));
+    mesh2->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 3.8f, 45.0f)) *
+                          glm::scale(glm::mat4(1.0f), glm::vec3(0.5f, 0.5f, 0.5f)));
 
-    root->addChild(mesh);
-    root->addChild(camera);
-    root->addChild(light);
+    Light* light = new Light("MainLight", root, 0);
 
     nodeList.pass(root);
 
-    return root;
+    return true;
 }
 
-void Eng::MVsio::renderScene(Node* scene) {
-
-    rootNode = scene;
-    currentCamera = dynamic_cast<Camera*>(rootNode->findByName("MainCamera"));
-
+void Eng::MVsio::renderScene() {
     // Calcola le matrici di vista e proiezione della camera corrente
     if (currentCamera && rootNode) {
           glm::mat4 viewMatrix = currentCamera->getCameraMatrix();
+          currentCamera->render(glm::mat4(1.0f)); // carica la matrice di proiezione su opengl
 
-          
-          currentCamera->render(glm::mat4(1.0f));
           nodeList.render(viewMatrix);
     }
 }
@@ -220,7 +218,7 @@ void Eng::MVsio::displayCallback() {
 
     // Usa i metodi di istanza per il rendering
     if (engine.rootNode) {
-        engine.renderScene(engine.rootNode);
+        engine.renderScene();
     }
 
     glutSwapBuffers();
