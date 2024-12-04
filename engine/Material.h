@@ -1,11 +1,12 @@
 #pragma once
-#include <GL/freeglut.h>
+
 #include <glm/glm.hpp>
 #include "Object.h"
 
 class Material : public Object {
 public:
     // Proprietà del materiale
+
     glm::vec4 ambientColor;  // Colore ambiente (RGBA)
     glm::vec4 diffuseColor;  // Colore diffuso (RGBA)
     glm::vec4 specularColor; // Colore speculare (RGBA)
@@ -22,5 +23,5 @@ public:
     );
 
     // Metodo per applicare il materiale
-    void applyMaterial() const;
+    void render(const glm::mat4& finalMatrix) override;
 };

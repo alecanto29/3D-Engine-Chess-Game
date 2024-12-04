@@ -9,10 +9,27 @@ Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix)
     setName(name);
 }
 
+// Metodo per impostare il materiale
+void Mesh::setMaterial(Material* material) {
+    this->material = material;
+}
+
+// Metodo per ottenere il materiale
+Material* Mesh::getMaterial() const {
+    return material;
+}
+
 void Mesh::render(const glm::mat4& finalMatrix) {
     std::cout << "Sono dentro render mesh" << std::endl;
 
-    
+
+    if (material) {
+        std::cout << "Applicazione del materiale alla mesh: " << getName() << std::endl;
+        material->render(finalMatrix);
+    }
+    else {
+        std::cout << "Nessun materiale associato alla mesh: " << getName() << std::endl;
+    }
 
     // Carica la matrice finale (modello * vista * proiezione) in OpenGL
     glMatrixMode(GL_MODELVIEW);

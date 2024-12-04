@@ -1,18 +1,26 @@
 #include "Material.h"
+#include <GL/freeglut.h>
 
 // Costruttore
 Material::Material(
+    
     const glm::vec4& ambient,
     const glm::vec4& diffuse,
     const glm::vec4& specular,
     const glm::vec4& emissive,
     float shininessVal)
-    : ambientColor(ambient), diffuseColor(diffuse),
-    specularColor(specular), emissiveColor(emissive),
+    :
+    ambientColor(ambient),
+    diffuseColor(diffuse),
+    specularColor(specular),
+    emissiveColor(emissive),
     shininess(shininessVal) {}
 
 // Metodo per applicare il materiale
-void Material::applyMaterial() const {
+void Material::render(const glm::mat4& finalMatrix){
+
+    glMatrixMode(GL_MODELVIEW);
+
     glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, &ambientColor[0]);
     glMaterialfv(GL_FRONT_AND_BACK, GL_DIFFUSE, &diffuseColor[0]);
     glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, &specularColor[0]);

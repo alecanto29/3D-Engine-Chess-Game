@@ -111,6 +111,25 @@ Node* Eng::MVsio::load(std::string path)
 
     Light* light = new Light("MainLight", root, 0);
 
+    Material* cubeMaterial1 = new Material(
+        glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), // Colore ambientale
+        glm::vec4(0.8f, 0.1f, 0.1f, 1.0f), // Colore diffuso (rosso)
+        glm::vec4(1.0f, 0.0f, 0.0f, 0.0f), // Colore speculare
+        glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), // Emissione
+        32.0f                              // Lucentezza
+    );
+
+    Material* cubeMaterial2 = new Material(
+        glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), // Colore ambientale
+        glm::vec4(0.8f, 0.1f, 0.1f, 1.0f), // Colore diffuso (rosso)
+        glm::vec4(0.0f, 0.0f, 1.0f, 0.0f), // Colore speculare
+        glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), // Emissione
+        32.0f                              // Lucentezza
+    );
+
+
+    mesh->setMaterial(cubeMaterial1);
+
     root->addChild(mesh);
     root->addChild(camera);
     root->addChild(light);

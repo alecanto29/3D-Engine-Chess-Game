@@ -17,6 +17,7 @@
 #include "Camera.h"
 #include "List.h"
 #include "Light.h"
+#include "Material.h"
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
