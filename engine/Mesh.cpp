@@ -32,6 +32,7 @@ void Mesh::render(const glm::mat4& finalMatrix) {
         std::cout << "Nessun materiale associato alla mesh: " << getName() << std::endl;
     }
 
+
     // Carica la matrice finale (modello * vista * proiezione) in OpenGL
     glMatrixMode(GL_MODELVIEW);
 
@@ -39,7 +40,7 @@ void Mesh::render(const glm::mat4& finalMatrix) {
     glLoadMatrixf(glm::value_ptr(finalMatrix));
 
     //glColor3f(1.0f, 0.0f, 0.0f);
-    glutSolidCube(10);
+    glutSolidCube(5);
 
     std::cout << "Rendering Mesh completato con matrice combinata" << std::endl;
 

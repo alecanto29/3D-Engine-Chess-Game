@@ -7,23 +7,14 @@ List::List() {
 /*Il metodo pass aggiorna le matrici di tutti i nodi direttamente collegati
 al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
 a tutta la composizione*/
-
-
-
- 
-
-   /*Il metodo pass aggiorna le matrici di tutti i nodi direttamente collegati
-   al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
-   a tutta la composizione*/
 void List::pass(Node* root) {
    // Verifica se il nodo root è valido
    if (root == nullptr) return;
 
    // Ottieni la matrice del genitore, se esiste
-   glm::mat4 parentWorldMatrix = glm::mat4(1.0f); // Matrice identità
-   if (root->getParent() != nullptr) {
-      parentWorldMatrix = root->getParent()->getWorldMatrix();
-   }
+   glm::mat4 parentWorldMatrix = root->getParent()
+                               ? root->getParent()->getWorldMatrix()
+                               : glm::mat4(1.0f);
 
    // Aggiorna la matrice del mondo del nodo corrente
    root->setWorldMatrix(parentWorldMatrix * root->getLocalMatrix());
@@ -38,10 +29,7 @@ void List::pass(Node* root) {
 
    // Processa ricorsivamente i figli del nodo corrente
    for (Node* child : root->getChildren()) {
-      if (child) { // Verifica che il puntatore sia valido
-          if (dynamic_cast<Camera*>(child) != nullptr) {
-              continue;
-          }
+      if (child && !dynamic_cast<Camera*>(child)) { // Verifica che il puntatore sia valido
          pass(child); // Chiamata ricorsiva
       }
    }

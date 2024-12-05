@@ -40,8 +40,9 @@ int main(int argc, char *argv[])
    // Init engine:
    eng.init(argc, argv);
 
-   Node* scene = eng.load("path to 3D file");
-   eng.renderScene(scene);
+   if (eng.load("path to 3D file")) { // se caricamento andato a buon fine -> render
+	   eng.renderScene();
+   }
 
    eng.swapAndLoop();
 

@@ -7,7 +7,14 @@
 
 //costruttore
 Node::Node(std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 modelMatrix = glm::mat4(1.0f))
-    : children{ std::move(children) }, parent{ parent }, localMatrix{ modelMatrix } {}
+    : children{ std::move(children) }, parent{ parent }, localMatrix{ modelMatrix } 
+{
+    /* se il parent passato come parametro è null, sicuramente è un root, altrimenti aggiungi automaticamente il
+    nodo appena creato alla lista di figli del parent*/
+    if (parent != nullptr) {
+        parent->addChild(this);
+    }
+}
 
 
 void Node::render(const glm::mat4& finalMatrix) {
