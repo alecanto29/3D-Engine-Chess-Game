@@ -9,7 +9,7 @@ private:
 	Material* material = nullptr;
 
 public: 
-	Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix);
+	Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix, Material* material);
 
 	void render(const glm::mat4& finalMatrix) override;
 

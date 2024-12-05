@@ -106,14 +106,10 @@ Node* Eng::MVsio::load(std::string path)
     Camera* camera = new Camera("MainCamera", root, glm::mat4(1.0f));
     camera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);
 
-    Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f));
-    mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f)));
-
-    Light* light = new Light("MainLight", root, 0);
 
     Material* cubeMaterial1 = new Material(
         glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), // Colore ambientale
-        glm::vec4(0.8f, 0.1f, 0.1f, 1.0f), // Colore diffuso (rosso)
+        glm::vec4(0.8f, 0.1f, 0.1f, 1.0f), // Colore diffuso
         glm::vec4(1.0f, 0.0f, 0.0f, 0.0f), // Colore speculare
         glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), // Emissione
         32.0f                              // Lucentezza
@@ -121,14 +117,17 @@ Node* Eng::MVsio::load(std::string path)
 
     Material* cubeMaterial2 = new Material(
         glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), // Colore ambientale
-        glm::vec4(0.8f, 0.1f, 0.1f, 1.0f), // Colore diffuso (rosso)
+        glm::vec4(0.1f, 0.1f, 0.8f, 1.0f), // Colore diffuso
         glm::vec4(0.0f, 0.0f, 1.0f, 0.0f), // Colore speculare
         glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), // Emissione
         32.0f                              // Lucentezza
     );
 
 
-    mesh->setMaterial(cubeMaterial1);
+    Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f), cubeMaterial2);
+    mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f)));
+
+    Light* light = new Light("MainLight", root, 0);
 
     root->addChild(mesh);
     root->addChild(camera);
