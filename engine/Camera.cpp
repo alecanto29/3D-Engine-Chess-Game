@@ -1,9 +1,13 @@
 
 #include "Camera.h"
-#include <iostream>
+
+//FreeGLUT
 #include <GL/freeglut.h>
-#include <glm/glm.hpp>
-#include <glm/gtc/type_ptr.hpp>
+
+//C++
+#include <iostream>
+
+
 
 Camera::Camera(const std::string& name, Node* parent, glm::mat4 modelMatrix)
     : Node({}, parent, modelMatrix) {

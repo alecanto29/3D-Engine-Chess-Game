@@ -1,4 +1,8 @@
+
 #include "List.h"
+
+//C++
+#include <iostream>
 
 List::List() {
    std::cout << "Lista creata. Nessun nodo iniziale." << std::endl;

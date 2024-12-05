@@ -1,6 +1,4 @@
 
-#include <string>
-#include <glm/glm.hpp>
 #include "Object.h"
 
 

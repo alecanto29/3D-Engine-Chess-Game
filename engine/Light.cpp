@@ -1,8 +1,12 @@
-#include <GL/freeglut.h>
-#include <iostream>
-#include <glm/gtc/type_ptr.hpp>
 
 #include "Light.h"
+
+//FreeGLUT
+#include <GL/freeglut.h>
+
+//C++
+#include <iostream>
+
 
 Light::Light(const std::string& name, Node* parent, int id)
     : Node({}, parent, glm::mat4(1.0f)) {

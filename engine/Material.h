@@ -1,7 +1,10 @@
 #pragma once
 
-#include <glm/glm.hpp>
 #include "Object.h"
+
+//GLM
+#include <glm/glm.hpp>
+
 
 class Material : public Object {
 public:

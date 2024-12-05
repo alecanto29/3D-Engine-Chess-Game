@@ -18,8 +18,10 @@
 // C/C++:
 #include <iostream>   
 #include <source_location>
+
+//FreeGLUT
 #include <GL/freeglut.h>
-#include <glm/glm.hpp>
+
 
 
 
@@ -130,7 +132,7 @@ bool Eng::MVsio::load(std::string path)
     Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f), cubeMaterial2);
     mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f)));
 
-    Mesh* mesh2 = new Mesh("secondoCubo", mesh, glm::mat4(1.0f));
+    Mesh* mesh2 = new Mesh("secondoCubo", mesh, glm::mat4(1.0f), cubeMaterial1);
     mesh2->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 3.8f, 45.0f)) *
                           glm::scale(glm::mat4(1.0f), glm::vec3(0.5f, 0.5f, 0.5f)));
 

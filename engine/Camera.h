@@ -1,8 +1,14 @@
 #pragma once
 
 #include "Node.h"
+
+//GLM
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+//C++
+#include <string.h>
 
 struct Camera : public Node {
 	glm::mat4 projectionMatrix;

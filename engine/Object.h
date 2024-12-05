@@ -1,7 +1,10 @@
 #pragma once
 
-#include <string>
+//GLM
 #include <glm/glm.hpp>
+
+//C++
+#include <string>
 
 class Object {
 	unsigned int id;

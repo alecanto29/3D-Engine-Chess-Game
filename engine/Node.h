@@ -1,10 +1,14 @@
 #pragma once
 
-#include <vector>
-#include <string>
+#include "Object.h"
+
+//GLM
 #include <glm/glm.hpp>
 
-#include "Object.h"
+//C++
+#include <vector>
+#include <string>
+
 
 
 class Node : public Object {

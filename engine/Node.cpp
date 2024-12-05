@@ -1,9 +1,8 @@
-#include <vector>
-#include <string>
-#include <glm/glm.hpp>
-#include <iostream>
 
 #include "Node.h"
+
+//C++
+#include <iostream>
 
 //costruttore
 Node::Node(std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 modelMatrix = glm::mat4(1.0f))
