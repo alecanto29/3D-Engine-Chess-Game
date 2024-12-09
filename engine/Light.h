@@ -1,8 +1,14 @@
 #pragma once
-#include <glm/glm.hpp>
-#include <vector>
 
 #include "Node.h"
+
+//GLM
+#include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
+
+//C++
+#include <string.h>
+
 
 struct Light : public Node {
 public:

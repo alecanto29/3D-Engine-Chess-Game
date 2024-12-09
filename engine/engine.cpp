@@ -18,8 +18,10 @@
 // C/C++:
 #include <iostream>   
 #include <source_location>
+
+//FreeGLUT
 #include <GL/freeglut.h>
-#include <glm/glm.hpp>
+
 
 
 

@@ -1,8 +1,12 @@
 
 #include "Mesh.h"
+
+//FreeGLUT
 #include <GL/freeglut.h>
+
+//C++
 #include <iostream>
-#include <glm/gtc/type_ptr.hpp>
+
 
 Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix, Material* material)
     : Node({}, parent, localMatrix) { // Chiamata al costruttore di Node

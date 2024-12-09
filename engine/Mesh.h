@@ -2,7 +2,10 @@
 
 #include "Node.h"
 #include "Material.h"
+
+//GLM
 #include <glm/glm.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 struct Mesh : public Node {
 private: 

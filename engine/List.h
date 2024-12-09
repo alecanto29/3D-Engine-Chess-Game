@@ -6,9 +6,7 @@
 #include "Light.h"
 
 // Librerie C++
-#include <vector>
 #include <string>
-#include <iostream>
 #include <list>
 
 /**
