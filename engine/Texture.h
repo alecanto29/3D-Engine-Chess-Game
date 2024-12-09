@@ -18,8 +18,12 @@ public:
    void render(const glm::mat4& finalMatrix);
    void release();
 
+   std::string getName() const;
+   void setName(std::string& n);
+
 private:
    unsigned int texID;
+   std::string name;
 
 };
 

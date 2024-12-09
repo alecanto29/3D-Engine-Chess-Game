@@ -51,3 +51,10 @@ void Texture::render(const glm::mat4& finalMatrix) {
 void Texture::release() {
    
 }
+
+std::string Texture::getName() const {
+   return name;
+}
+void Texture::setName(std::string& n) {
+   name = n;
+}

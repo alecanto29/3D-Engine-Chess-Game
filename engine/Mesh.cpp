@@ -49,3 +49,11 @@ void Mesh::render(const glm::mat4& finalMatrix) {
     std::cout << "Rendering Mesh completato con matrice combinata" << std::endl;
 
 }
+
+void Mesh::setnumChild(unsigned int n) {
+   numChild = n;
+}
+
+unsigned int Mesh::getnumChild() const{
+   return numChild;
+}

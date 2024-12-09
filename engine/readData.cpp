@@ -44,60 +44,61 @@ Material* readMaterial(char* data, unsigned int position) {
    glm::vec4 emission, albedo;
    memcpy(&emission, data + position, sizeof(glm::vec3));
    position += sizeof(glm::vec3);
-   material->emissiveColor = emission;
+   material->setEmissiveColor(emission);
 
    // Albedo:
    memcpy(&albedo, data + position, sizeof(glm::vec3));
    position += sizeof(glm::vec3);
-   material->ambientColor = albedo;
 
    // Roughness factor:
    float roughness;
    memcpy(&roughness, data + position, sizeof(float));
    position += sizeof(float);
-   material->roughness = roughness;
+  
 
    // Metalness factor:
    float metalness;
    memcpy(&metalness, data + position, sizeof(float));
    position += sizeof(float);
-   material->metalness = metalness;
 
    // Transparency factor:
    float alpha;
    memcpy(&alpha, data + position, sizeof(float));
    position += sizeof(float);
-   material->alpha = alpha;
 
    // Albedo texture filename, or [none] if not used:
    char textureName[FILENAME_MAX];
    strcpy(textureName, data + position);
    position += (unsigned int)strlen(textureName) + 1;
-   material->textureName = textureName;
+   std::string textureNameStr(textureName); // Conversione a std::string
+   if (material->getTexture() != nullptr) {
+      material->getTexture()->setName(textureNameStr);
+   }
+
+   material->setAmbientColor(albedo * 0.2f);
+   material->setDiffuseColor(albedo * 0.6f);
+   material->setSpecularColor(albedo * 0.4f);
+   material->setShininess((1 - sqrt(roughness)) * 128);
 
    // Normal map filename, or [none] if not used:
    char normalMapName[FILENAME_MAX];
    strcpy(normalMapName, data + position);
    position += (unsigned int)strlen(normalMapName) + 1;
-   material->normalMapName = normalMapName;
 
    // Height map filename, or [none] if not used:
    char heightMapName[FILENAME_MAX];
    strcpy(heightMapName, data + position);
    position += (unsigned int)strlen(heightMapName) + 1;
-   material->heightMapName = heightMapName;
 
    // Roughness map filename, or [none] if not used:
    char roughnessMapName[FILENAME_MAX];
    strcpy(roughnessMapName, data + position);
    position += (unsigned int)strlen(roughnessMapName) + 1;
-   material->roughnessMapName = roughnessMapName;
 
    // Metalness map filename, or [none] if not used:
    char metalnessMapName[FILENAME_MAX];
    strcpy(metalnessMapName, data + position);
    position += (unsigned int)strlen(metalnessMapName) + 1;
-   material->metalnessMapName = metalnessMapName;
 
    return material;
 }
@@ -122,7 +123,7 @@ Mesh* readMesh(char* data, unsigned int& position, const std::vector<Material*>&
    unsigned int childrenCount;
    memcpy(&childrenCount, data + position, sizeof(unsigned int));
    position += sizeof(unsigned int);
-
+   mesh->setnumChild(childrenCount);
 
    // Tipo di sottotipo della mesh
    unsigned char subtype;
@@ -133,6 +134,7 @@ Mesh* readMesh(char* data, unsigned int& position, const std::vector<Material*>&
    char materialName[FILENAME_MAX];
    strcpy(materialName, data + position);
    position += static_cast<unsigned int>(strlen(materialName)) + 1;
+   mesh->getMaterial()->setName(materialName);
 
    // Associa il materiale corrispondente (se trovato)
    Material* associatedMaterial = nullptr;
@@ -175,11 +177,11 @@ Light* readLight(char* data, unsigned int& position) {
 
    // Imposta il sottotipo della luce
    switch (static_cast<Light::LightType>(subtype)) {
-   case Light::LightType::DIRECTIONAL:
-      light->setType(Light::LightType::DIRECTIONAL, "directional");
-      break;
    case Light::LightType::OMNI:
       light->setType(Light::LightType::OMNI, "omni");
+      break;
+   case Light::LightType::DIRECTIONAL:
+      light->setType(Light::LightType::DIRECTIONAL, "directional");
       break;
    case Light::LightType::SPOT:
       light->setType(Light::LightType::SPOT, "spot");

@@ -17,6 +17,7 @@ private:
 	Node* parent; // puntatore al nodo padre
 	glm::mat4 localMatrix;
 
+
 public:
 
 	//costruttore e distruttore
@@ -42,6 +43,7 @@ public:
 	Node* getChild(int posizione) const; 
 	void addChild(Node* child);
 	void removeChild(Node* nodeToRemove);
+
 
 	unsigned int getNumberOfChild() const;
 
