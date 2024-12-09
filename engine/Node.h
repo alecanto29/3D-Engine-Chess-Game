@@ -21,6 +21,8 @@ public:
 
 	//costruttore e distruttore
 	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
+	Node();
+
 	virtual ~Node() = default;
 
 
@@ -31,6 +33,8 @@ public:
 
 	glm::mat4 getWorldMatrix() const;
 	void setWorldMatrix(const glm::mat4& newWorldMatrix);
+
+	Node* findByID(int id);
 
 	glm::mat4 getLocalMatrix() const;
 	void setLocalMatrix(const glm::mat4& newModelMatrix);

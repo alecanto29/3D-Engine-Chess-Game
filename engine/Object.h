@@ -16,6 +16,7 @@ public:
 
 	//costruttore e distruttore
 	Object(std::string name);
+	Object();
 	virtual ~Object() = default;
 
 	virtual void render(const glm::mat4& finalMatrix) = 0;
@@ -25,9 +26,11 @@ public:
 
 	//getters e setters
 	unsigned int getID() const;
+	void setID(unsigned int id);
 
 	std::string getName() const;
 	void setName(std::string name);
+
 
 
 };

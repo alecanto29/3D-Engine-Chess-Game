@@ -25,6 +25,8 @@ public:
         float shininessVal
     );
 
+    Material();
+
     // Metodo per applicare il materiale
     void render(const glm::mat4& finalMatrix) override;
 };

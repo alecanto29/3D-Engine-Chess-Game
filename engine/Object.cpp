@@ -11,6 +11,10 @@ unsigned int Object::getID() const {
 	return id;
 }
 
+void Object::setID(unsigned int newID) {
+	id = newID;
+}
+
 std::string Object::getName() const {
 	return name;
 }

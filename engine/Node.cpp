@@ -92,6 +92,23 @@ Node* Node::findByName(const std::string& name) {
    return nullptr;
 }
 
+Node* Node::findByID(int id) {
+
+   if (getID() == id) {
+      return this;
+   }
+
+   // Itera sui figli e cerca ricorsivamente
+   for (Node* child : children) {
+      Node* result = child->findByID(id);
+      if (result != nullptr) {
+         return result;
+      }
+   }
+
+   return nullptr;
+}
+
 const std::vector<Node*>& Node::getChildren() const {
     return children;
 }
@@ -99,6 +116,7 @@ const std::vector<Node*>& Node::getChildren() const {
 void Node::setChildren(const std::vector<Node*>& newChildren) {
     children = newChildren;
 }
+
 
 
 

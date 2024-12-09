@@ -15,8 +15,9 @@ public:
     // Tipi di luce supportati
     enum class LightType {
         DIRECTIONAL,
-        POINT,
-        SPOT
+        OMNI,
+        SPOT, 
+        UNDEFINED
     };
 
 private:
@@ -35,6 +36,23 @@ public:
     Light(const std::string& name, Node* parent, int id);
 
     virtual ~Light() = default;
+
+    // Setters
+    void setType(LightType type, const std::string& name);
+    void setColor(const glm::vec3& color);
+    void setDirection(const glm::vec3& direction);
+    void setPosition(const glm::vec3& position);
+    void setAttenuation(const glm::vec3& attenuation);
+    void setCutoff(float cutoff);
+
+    // Getters
+    LightType getType() const;
+    std::string getTypeName() const;
+    glm::vec3 getColor() const;
+    glm::vec3 getDirection() const;
+    glm::vec3 getPosition() const;
+    glm::vec3 getAttenuation() const;
+    float getCutoff() const;
 
 
     // Metodi di applicazione
