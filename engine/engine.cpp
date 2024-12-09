@@ -126,13 +126,22 @@ bool Eng::MVsio::load(std::string path)
         32.0f                              // Lucentezza
     );
 
+    Material* cubeMaterial3 = new Material(
+        glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), // Colore ambientale
+        glm::vec4(0.8f, 0.8f, 0.1f, 1.0f), // Colore diffuso (giallo)
+        glm::vec4(1.0f, 1.0f, 0.0f, 0.0f), // Colore speculare
+        glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), // Emissione
+        32.0f                              // Lucentezza
+    );
 
     Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f), cubeMaterial2);
     mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f)));
 
-    Mesh* mesh2 = new Mesh("secondoCubo", mesh, glm::mat4(1.0f));
-    mesh2->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 3.8f, 45.0f)) *
-                          glm::scale(glm::mat4(1.0f), glm::vec3(0.5f, 0.5f, 0.5f)));
+    Mesh* mesh2 = new Mesh("secondoCubo", mesh, glm::mat4(1.0f), cubeMaterial1);
+    mesh2->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 5.0f, 45.0f)));
+
+    Mesh* mesh3 = new Mesh("terzoCubo", mesh2, glm::mat4(1.0f), cubeMaterial3);
+    mesh3->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 45.0f)));
 
     Light* light = new Light("MainLight", root, 0);
 
