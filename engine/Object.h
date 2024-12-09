@@ -16,7 +16,7 @@ public:
 
 	//costruttore e distruttore
 	Object(std::string name);
-	Object();
+	
 	virtual ~Object() = default;
 
 	virtual void render(const glm::mat4& finalMatrix) = 0;
