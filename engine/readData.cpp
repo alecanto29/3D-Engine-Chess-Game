@@ -1,3 +1,4 @@
+
 #include "readData.h"
 
 Node* readNode(char* data, unsigned int position) {
@@ -29,7 +30,7 @@ Node* readNode(char* data, unsigned int position) {
    return node;
 }
 
-/*
+
 Material* readMaterial(char* data, unsigned int position) {
    Material* material = new Material();
 
@@ -101,7 +102,7 @@ Material* readMaterial(char* data, unsigned int position) {
    return material;
 }
 
-*/
+
 
 Mesh* readMesh(char* data, unsigned int& position, const std::vector<Material*>& materials) {
    // Leggi il nome della mesh

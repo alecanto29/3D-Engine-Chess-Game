@@ -18,6 +18,7 @@
 #include "List.h"
 #include "Light.h"
 #include "Material.h"
+#include "Texture.h"
 
 //GLM
 #include <glm/glm.hpp>

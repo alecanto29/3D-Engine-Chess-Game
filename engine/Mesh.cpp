@@ -8,10 +8,10 @@
 #include <iostream>
 
 
-Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix, Material* material)
+Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix, Material* mat)
     : Node({}, parent, localMatrix) { // Chiamata al costruttore di Node
     setName(name);
-    setMaterial(material);
+    material = mat;
 }
 
 // Metodo per impostare il materiale

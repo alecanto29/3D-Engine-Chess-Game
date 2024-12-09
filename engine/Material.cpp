@@ -11,13 +11,20 @@ Material::Material(
     const glm::vec4& diffuse,
     const glm::vec4& specular,
     const glm::vec4& emissive,
-    float shininessVal)
+    float shininessVal,
+    Texture* tex)
     :
     ambientColor(ambient),
     diffuseColor(diffuse),
     specularColor(specular),
     emissiveColor(emissive),
-    shininess(shininessVal) {}
+    shininess(shininessVal),
+    texture(tex) {}
+
+Texture* Material::getTex() const {
+   return texture;
+}
+
 
 // Metodo per applicare il materiale
 void Material::render(const glm::mat4& finalMatrix){
@@ -29,4 +36,12 @@ void Material::render(const glm::mat4& finalMatrix){
     glMaterialfv(GL_FRONT_AND_BACK, GL_SPECULAR, &specularColor[0]);
     glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, &emissiveColor[0]);
     glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, shininess);
+
+    if (texture) {
+       texture->render(glm::mat4(0.1f));
+    }
+    else {
+       glDisable(GL_TEXTURE_2D);
+    }
+    
 }
