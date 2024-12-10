@@ -83,6 +83,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\..\..\Downloads\keyValueStack.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="engine.cpp" />
     <ClCompile Include="Light.cpp" />
@@ -96,6 +97,7 @@
     <ClCompile Include="Texture.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\..\..\Downloads\keyValueStack.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="engine.h" />
     <ClInclude Include="Light.h" />
