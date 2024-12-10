@@ -83,9 +83,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\..\Downloads\keyValueStack.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="engine.cpp" />
+    <ClCompile Include="keyValueStack.cpp" />
     <ClCompile Include="Light.cpp" />
     <ClCompile Include="List.cpp" />
     <ClCompile Include="Material.cpp" />
@@ -97,9 +97,9 @@
     <ClCompile Include="Texture.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\Downloads\keyValueStack.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="engine.h" />
+    <ClInclude Include="keyValueStack.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="List.h" />
     <ClInclude Include="Material.h" />
