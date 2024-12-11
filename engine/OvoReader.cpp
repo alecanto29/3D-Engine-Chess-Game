@@ -2,15 +2,10 @@
 #include "keyValueStack.h"
 
 // Declare vectors to store various objects in the scene
- std::vector<Object*> objects;
  std::vector<Material*> materials;
  std::vector<Node*> nodes;
  std::vector<Mesh*> meshes;
  std::vector<Light*> lights;
-
-// Initialize the scene dimension boundaries
-glm::vec4 sceneDimensionMax = glm::vec4(0.0f);
-glm::vec4 sceneDimensionMin = glm::vec4(0.0f);
 
 // Function to check if the command line parameters are correct
 bool checkParamters(int argc, char* argv[]) {
@@ -86,11 +81,8 @@ int reader(char* paramfile) {
 		case OvObject::Type::OBJECT:
 		{
 			// Process an OBJECT chunk
-			Object* object = Object();
 			memcpy(&versionId, data + position, sizeof(unsigned int));
 			position += sizeof(unsigned int);
-			object->setID(versionId);
-			objects.push_back(object);
 		}
 		break;
 
@@ -98,16 +90,20 @@ int reader(char* paramfile) {
 		{
 			// Process a NODE chunk
 			Node* node = readNode(data, position);
-			int key = kvStack.firstKey();
+			int key = kvStack.firstId();
+
 			if (key > -1) {
-				node->parent = key;  //???//
-				Node* foundNode = nodes[0]->findByID(key);
-				foundNode->addChild(node);
+				Node* parent = nodes[0]->findByID(key);
+				node->setParent(parent);
+
+				parent->addChild(node);
 				kvStack.decrementValue(key);
 			}
+
 			if (node->getNumberOfChild() > 0) {
 				kvStack.push(node->getID(), node->getNumberOfChild());
 			}
+
 			nodes.push_back(node);
 		}
 		break;
@@ -132,12 +128,15 @@ int reader(char* paramfile) {
 		{
 			// Process a MESH or SKINNED chunk
 			Mesh* mesh = readMesh(data, position, materials);
-			int key = kvStack.firstKey();
+			int key = kvStack.firstId();
 			if (key > -1) {
-				mesh->setParent(key);  //???//
-				Node* foundNode = nodes[0]->findByID(key);
-				foundNode->addChild(mesh);
-				mesh->setLocalMatrix(foundNode->getLocalMatrix() * mesh->getLocalMatrix());
+				
+				Node* parent = nodes[0]->findByID(key);
+				mesh->setParent(parent);
+				parent->addChild(mesh);
+
+				// mesh->setLocalMatrix(foundNode->getLocalMatrix() * mesh->getLocalMatrix()); teoricamente da rimuovere perchè lo facciamo già nel pass()
+				
 				kvStack.decrementValue(key);
 			}
 			if (mesh->getNumberOfChild() > 0) {
@@ -145,16 +144,6 @@ int reader(char* paramfile) {
 			}
 			meshes.push_back(mesh);
 
-			// Update scene dimensions
-			sceneDimensionMax.x = (mesh->matrix[3].x < sceneDimensionMax.x) ? mesh->matrix[3].x : sceneDimensionMax.x;
-			sceneDimensionMax.y = (mesh->matrix[3].y < sceneDimensionMax.y) ? mesh->matrix[3].y : sceneDimensionMax.y;
-			sceneDimensionMax.z = (mesh->matrix[3].z < sceneDimensionMax.z) ? mesh->matrix[3].z : sceneDimensionMax.z;
-			sceneDimensionMax.w = (mesh->matrix[3].w < sceneDimensionMax.w) ? mesh->matrix[3].w : sceneDimensionMax.w;
-
-			sceneDimensionMin.x = (mesh->matrix[3].x < sceneDimensionMin.x) ? mesh->matrix[3].x : sceneDimensionMin.x;
-			sceneDimensionMin.y = (mesh->matrix[3].y < sceneDimensionMin.y) ? mesh->matrix[3].y : sceneDimensionMin.y;
-			sceneDimensionMin.z = (mesh->matrix[3].z < sceneDimensionMin.z) ? mesh->matrix[3].z : sceneDimensionMin.z;
-			sceneDimensionMin.w = (mesh->matrix[3].w < sceneDimensionMin.w) ? mesh->matrix[3].w : sceneDimensionMin.w;
 		}
 		break;
 
@@ -163,14 +152,16 @@ int reader(char* paramfile) {
     // Processa il chunk LIGHT
     Light* light = readLight(data, position);
 
-    int key = kvStack.firstKey();
+    int key = kvStack.firstId();
     if (key > -1) {
-        light->setParent(key);  //???//
-        Node* foundNode = nodes[0]->findByID(key);
+   
+        Node* parent = nodes[0]->findByID(key);
+		light->setParent(parent);
 
-        if (foundNode) {
-            foundNode->addChild(light);
-            light->setLocalMatrix(foundNode->getLocalMatrix() * light->getLocalMatrix());
+        if (parent) {
+			parent->addChild(light);
+
+            //light->setLocalMatrix(foundNode->getLocalMatrix() * light->getLocalMatrix()); come sopra
         }
         kvStack.decrementValue(key);
     }

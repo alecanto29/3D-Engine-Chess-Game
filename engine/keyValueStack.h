@@ -1,21 +1,16 @@
 #pragma once
 
 #include <iostream>
-#include <stack>
-#include <string>
+#include <map>
 #include <stdexcept>
-#include <vector>
-
-using namespace std;
 
 class KeyValueStack {
 public:
-	void push(const int& key, int value);
-	pair<int, int> pop();
-	bool empty() const;
-	int firstKey();
-	bool decrementValue(int key);
+    void push(const int& id, int children_to_process);
+    bool empty() const;
+    int firstId() const;
+    bool decrementValue(int id);
 
 private:
-	stack<pair<int, int>> stack_;
+    std::map<int, int> keyValueMap; // Map to store key-value pairs
 };
