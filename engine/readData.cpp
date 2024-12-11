@@ -20,12 +20,7 @@ Node* readNode(char* data, unsigned int position) {
    unsigned int children;
    memcpy(&children, data + position, sizeof(unsigned int));
    position += sizeof(unsigned int);
-   
-   // Aggiunta nodi figli come placeholder (saranno letti in seguito)
-   for (unsigned int i = 0; i < children; ++i) {
-      node->addChild(nullptr); // Placeholder per il momento.
-   }
-
+   node->setnumChildren(children);
 
    return node;
 }
@@ -123,7 +118,7 @@ Mesh* readMesh(char* data, unsigned int& position, const std::vector<Material*>&
    unsigned int childrenCount;
    memcpy(&childrenCount, data + position, sizeof(unsigned int));
    position += sizeof(unsigned int);
-   mesh->setnumChild(childrenCount);
+   mesh->setnumChildren(childrenCount);
 
    // Tipo di sottotipo della mesh
    unsigned char subtype;
@@ -169,6 +164,7 @@ Light* readLight(char* data, unsigned int& position) {
    unsigned int childrenCount;
    memcpy(&childrenCount, data + position, sizeof(unsigned int));
    position += sizeof(unsigned int);
+   light->setnumChildren(childrenCount);
 
    // Tipo di luce
    unsigned char subtype;

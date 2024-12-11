@@ -1,4 +1,5 @@
 #include "ovoreader.h"
+#include "keyValueStack.h"
 
 // Declare vectors to store various objects in the scene
  std::vector<Object*> objects;
@@ -56,7 +57,7 @@ int reader(char* paramfile) {
 	// Extract the path for materials
 	char* pathMaterial = extractPath(paramfile);
 
-	KeyValueStack kvStack;  //???//
+	KeyValueStack kvStack;  
 
 	std::cout.precision(2);
 	std::cout << std::fixed;

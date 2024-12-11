@@ -50,10 +50,3 @@ void Mesh::render(const glm::mat4& finalMatrix) {
 
 }
 
-void Mesh::setnumChild(unsigned int n) {
-   numChild = n;
-}
-
-unsigned int Mesh::getnumChild() const{
-   return numChild;
-}

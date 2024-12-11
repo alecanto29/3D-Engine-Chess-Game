@@ -10,7 +10,7 @@
 struct Mesh : public Node {
 private: 
 	Material* material = nullptr;
-	unsigned int numChild;
+	
 
 public: 
 	Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix, Material* material);
@@ -24,9 +24,6 @@ public:
 	
 	Material* getMaterial() const;
 
-	void setnumChild(unsigned int num);
-
-	unsigned int getnumChild() const; 
 
 };
 

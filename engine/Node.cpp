@@ -117,6 +117,14 @@ void Node::setChildren(const std::vector<Node*>& newChildren) {
     children = newChildren;
 }
 
+void Node::setnumChildren(unsigned int n) {
+   numChildren = n;
+}
+
+unsigned int Node::getnumChildren() const {
+   return numChildren;
+}
+
 
 
 

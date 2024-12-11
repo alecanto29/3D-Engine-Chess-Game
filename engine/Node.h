@@ -16,6 +16,7 @@ private:
 	std::vector<Node*> children; // lista di puntatori ai nodi
 	Node* parent; // puntatore al nodo padre
 	glm::mat4 localMatrix;
+	unsigned int numChildren;
 
 
 public:
@@ -54,6 +55,10 @@ public:
 	void setParent(Node* newParent);
 
 	Node* findByName(const std::string& name);
+
+	void setnumChildren(unsigned int num);
+
+	unsigned int getnumChildren() const;
 
 
 };
