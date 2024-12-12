@@ -18,8 +18,8 @@
 
 Node* readNode(char* data, unsigned int position);
 Material* readMaterial(char* data, unsigned int position);
-Mesh* readMesh(char* data, unsigned int position, std::vector<Material*> materials);
-Light* readLight(char* data, unsigned int position);
+Mesh* readMesh(char* data, unsigned int& position, const std::vector<Material*>& materials);
+Light* readLight(char* data, unsigned int& position);
 
 class OvMesh {
 public:

@@ -23,7 +23,7 @@ public:
 
 	//costruttore e distruttore
 	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
-	Node();
+	Node()=default;
 
 	virtual ~Node() = default;
 

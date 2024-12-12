@@ -22,7 +22,7 @@ public:
 
 
 
-    Material();
+    Material() = default;
 
     // Metodo per applicare il materiale
     void render(const glm::mat4& finalMatrix) override;
