@@ -13,6 +13,7 @@
 
 // Main include:
 #include "engine.h"
+#include "OvoReader.h"
 
 
 // C/C++:
@@ -104,56 +105,11 @@ bool ENG_API Eng::MVsio::init(int argc, char* argv[])
 
 bool Eng::MVsio::load(std::string path)
 {
-    Node* root = new Node({}, nullptr, glm::mat4(1.0f));
-    rootNode = root;
+    OvoReader ovoReader = OvoReader();
+    Node* root = ovoReader.reader(path);
 
-    Camera* camera = new Camera("MainCamera", root, glm::mat4(1.0f));
-    camera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);
-    currentCamera = camera;
-
-    Texture* texture1 = new Texture("Texture1");
-
-    texture1->createTexture();
-
-    Material* cubeMaterial1 = new Material(
-       glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), // Colore ambientale
-       glm::vec4(0.1f, 0.1f, 0.8f, 0.0f), // Colore diffuso
-       glm::vec4(0.0f, 0.0f, 1.0f, 0.0f), // Colore speculare
-       glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), // Emissione
-       32.0f,                  // Lucentezza
-       texture1
-    );
-
-    Material* cubeMaterial2 = new Material(
-        glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), // Colore ambientale
-        glm::vec4(0.1f, 0.1f, 0.8f, 1.0f), // Colore diffuso
-        glm::vec4(0.0f, 0.0f, 1.0f, 0.0f), // Colore speculare
-        glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), // Emissione
-        32.0f,                     // Lucentezza
-       texture1
-    );
-
-    Material* cubeMaterial3 = new Material(
-        glm::vec4(0.2f, 0.2f, 0.2f, 1.0f), // Colore ambientale
-        glm::vec4(0.8f, 0.8f, 0.1f, 1.0f), // Colore diffuso (giallo)
-        glm::vec4(1.0f, 1.0f, 0.0f, 0.0f), // Colore speculare
-        glm::vec4(0.0f, 0.0f, 0.0f, 1.0f), // Emissione
-        32.0f,                             // Lucentezza
-        texture1
-    );
-
-    Mesh* mesh = new Mesh("MeshNode", root, glm::mat4(1.0f), cubeMaterial1);
-    mesh->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -45.0f)));
-
-    Mesh* mesh2 = new Mesh("secondoCubo", mesh, glm::mat4(1.0f), cubeMaterial1);
-    mesh2->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 5.0f, 45.0f)));
-
-    Mesh* mesh3 = new Mesh("terzoCubo", mesh2, glm::mat4(1.0f), cubeMaterial1);
-    mesh3->setLocalMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, 45.0f)));
-
-    Light* light = new Light("MainLight", root, 0);
-
-    nodeList.pass(root);
+    if(root)
+        nodeList.pass(root);
 
     return true;
 }

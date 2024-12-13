@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
    // Init engine:
    eng.init(argc, argv);
 
-   if (eng.load("path to 3D file")) { // se caricamento andato a buon fine -> render
+   if (eng.load("C:/Users/matti/Desktop/prova.ovo")) { // se caricamento andato a buon fine -> render
 	   eng.renderScene();
    }
 

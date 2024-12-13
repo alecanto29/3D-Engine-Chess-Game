@@ -20,19 +20,28 @@
 #include "Node.h"
 #include "Mesh.h"
 #include "Light.h"
+#include "keyValueStack.h"
 
-extern std::vector<Object*> objects;
-extern std::vector<Material*> materials;
-extern std::vector<Node*> nodes;
-extern std::vector<Mesh*> meshes;
-extern std::vector<Light*> lights;
-
-extern glm::vec4 sceneDimensionMax;
-extern glm::vec4 sceneDimensionMin;
 
 // OvObject Class Declaration
-class OvObject {
+class OvoReader {
+private:
+    /*
+    std::vector<Mesh*> meshes;
+    std::vector<Light*> lights;
+    */
+    std::vector<Material*> materials;
+    std::vector<Node*> nodes;
+
+    KeyValueStack kvStack;
+
+    void graph_creator(Node* node);
+    std::string extractPath(const std::string& fullPath);
+
 public:
+    OvoReader() = default;
+    Node* reader(const std::string& paramFile);
+
     enum class Type : int {
         OBJECT = 0,
         NODE,
@@ -63,6 +72,4 @@ public:
     };
 };
 
-// Function Declarations
-bool checkParameters(int argc, char* argv[]);
-std::string extractPath(const std::string& fullPath);
+
