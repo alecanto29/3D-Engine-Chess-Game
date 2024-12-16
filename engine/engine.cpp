@@ -110,7 +110,7 @@ bool Eng::MVsio::load(std::string path)
 
     if (root) {
         nodeList.pass(root);
-       //nodeList.printHierarchy();
+        nodeList.printHierarchy();
     }
 
     return true;

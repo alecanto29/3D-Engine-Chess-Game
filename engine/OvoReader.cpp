@@ -22,7 +22,6 @@ void OvoReader::graph_creator(Node* node) {
     if (parent_id > -1) {
 
         Node* parent = nodes[0]->findByID(parent_id);
-        std::cout << parent->getName() << std::endl;
 
         if (parent) {
             node->setParent(parent);
