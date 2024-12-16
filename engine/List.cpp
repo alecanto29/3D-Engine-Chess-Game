@@ -8,6 +8,39 @@ List::List() {
    std::cout << "Lista creata. Nessun nodo iniziale." << std::endl;
 }
 
+#include <iostream>
+#include "list.h" // Include della classe List e Node
+
+// Metodo per stampare la gerarchia del grafo di scena
+void List::printHierarchy() const {
+    // Funzione ricorsiva per esplorare e stampare i nodi
+    auto printNodeHierarchy = [](const Node* node, int depth, const auto& printRef) -> void {
+        if (!node) return;
+
+        // Stampa il nodo corrente con l'indentazione basata sulla profondità
+        for (int i = 0; i < depth; ++i) std::cout << "    "; // Indentazione
+        std::cout << "Nodo: " << node->getName()
+            << ", Numero figli: " << node->getNumberOfChild();
+        if (Node* parent = node->getParent()) {
+            std::cout << ", Figlio di: " << parent->getName();
+        }
+        std::cout << std::endl;
+
+        // Chiamata ricorsiva per i figli
+        for (Node* child : node->getChildren()) {
+            printRef(child, depth + 1, printRef);
+        }
+        };
+
+    // Itera sui nodi e stampa solo quelli senza genitore
+    for (const Node* node : nodeList) {
+        if (!node->getParent()) {
+            printNodeHierarchy(node, 0, printNodeHierarchy);
+        }
+    }
+}
+
+
 /*Il metodo pass aggiorna le matrici di tutti i nodi direttamente collegati
 al nodo da cui viene chiamato. in questo modo le trasformazioni vengono applicate
 a tutta la composizione*/

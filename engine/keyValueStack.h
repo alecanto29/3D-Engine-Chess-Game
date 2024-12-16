@@ -10,7 +10,11 @@ public:
     bool empty() const;
     int firstId() const;
     bool decrementValue(int id);
+    bool getInitialized() const;
+    bool setInitialized(bool init);
+
 
 private:
     std::map<int, int> keyValueMap; // Map to store key-value pairs
+    bool initialized = false;
 };

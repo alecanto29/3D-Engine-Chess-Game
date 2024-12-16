@@ -108,8 +108,10 @@ bool Eng::MVsio::load(std::string path)
     OvoReader ovoReader = OvoReader();
     Node* root = ovoReader.reader(path);
 
-    if(root)
+    if (root) {
         nodeList.pass(root);
+       // nodeList.printHierarchy();
+    }
 
     return true;
 }

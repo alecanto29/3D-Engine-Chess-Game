@@ -28,3 +28,10 @@ bool KeyValueStack::decrementValue(int id) {
     }
     return false; // Key not found
 }
+
+bool KeyValueStack::getInitialized() const {
+    return initialized;
+}
+bool KeyValueStack::setInitialized(bool init) {
+    initialized = init;
+}

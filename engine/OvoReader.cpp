@@ -18,9 +18,10 @@ std::string OvoReader::extractPath(const std::string& fullPath) {
 
 void OvoReader::graph_creator(Node* node) {
 
-    std::cout << "nome nodo trovato: " << node->getName() << std::endl;
-
+    std::cout << "nome nodo: " << node->getName() << std::endl;
+    
     int parent_id = kvStack.firstId();
+
     if (parent_id > -1) {
 
         Node* parent = nodes[0]->findByID(parent_id);
@@ -33,8 +34,12 @@ void OvoReader::graph_creator(Node* node) {
         kvStack.decrementValue(parent_id);
     }
 
+    std::cout << "numero figli: " << node->getNumberOfChild() << std::endl;
+
     if (node->getNumberOfChild() > 0) {
         kvStack.push(node->getID(), node->getNumberOfChild());
+        std::cout << "primo elemento stack " << node->getName() << std::endl;
+
     }
 
     nodes.push_back(node);

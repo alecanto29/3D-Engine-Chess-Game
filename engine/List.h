@@ -17,6 +17,8 @@ class List : public Object {
 
 public:
 
+    void printHierarchy() const;
+
    List();
 
    // Render e Pass
@@ -53,4 +55,5 @@ private:
     * Lista di puntatori ai nodi.
     */
    std::list<Node*> nodeList;
+
 };
