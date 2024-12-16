@@ -5,11 +5,14 @@
 #include <iostream>
 
 //costruttore
-Node::Node(std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 modelMatrix = glm::mat4(1.0f))
-    : children{ std::move(children) }, parent{ parent }, localMatrix{ modelMatrix } 
+Node::Node(std::string name, std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix)
+    : Object(std::move(name)), // Chiama il costruttore di Object con il nome
+    children{ std::move(children) },
+    parent{ parent },
+    localMatrix{ modelMatrix }
 {
-    /* se il parent passato come parametro è null, sicuramente è un root, altrimenti aggiungi automaticamente il
-    nodo appena creato alla lista di figli del parent*/
+    // Se il parent passato come parametro è null, sicuramente è un root, 
+    // altrimenti aggiungi automaticamente il nodo appena creato alla lista di figli del parent
     if (parent != nullptr) {
         parent->addChild(this);
     }
@@ -69,10 +72,6 @@ Node* Node::getParent() const {
 }
 void Node::setParent(Node* node) {
    parent = node;
-}
-
-unsigned int Node::getNumberOfChild() const {
-   return static_cast<unsigned int>(children.size());
 }
 
 Node* Node::findByName(const std::string& name) {

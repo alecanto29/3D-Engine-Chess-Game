@@ -10,7 +10,7 @@
 
 
 Camera::Camera(const std::string& name, Node* parent, glm::mat4 modelMatrix)
-    : Node({}, parent, modelMatrix) {
+    : Node(name, {}, parent, modelMatrix) {
     setName(name);
 }
 

@@ -9,7 +9,7 @@
 
 
 Light::Light(const std::string& name, Node* parent, int id)
-    : Node({}, parent, glm::mat4(1.0f)) {
+    : Node(name, {}, parent, glm::mat4(1.0f)) {
 
     setName(name);
 }

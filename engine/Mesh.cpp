@@ -9,7 +9,7 @@
 
 
 Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix, Material* mat)
-    : Node({}, parent, localMatrix) { // Chiamata al costruttore di Node
+    : Node(name, {}, parent, localMatrix) { // Chiamata al costruttore di Node
     setName(name);
     material = mat;
 }

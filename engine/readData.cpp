@@ -2,27 +2,25 @@
 #include <string>
 #include <cstring>
 #include <stdexcept> // Per lanciare eccezioni in caso di errori
+#include <iostream>
 
 Node* readNode(char* data, unsigned int position) {
-    Node* node = new Node();
-
     // Node name:
     std::string nodeName(data + position);
     position += static_cast<unsigned int>(nodeName.length()) + 1;
-    node->setName(nodeName);
 
     // Node matrix:
     glm::mat4 matrix;
     memcpy(&matrix, data + position, sizeof(glm::mat4));
     position += sizeof(glm::mat4);
-    node->setLocalMatrix(matrix);
 
     // Nr. of children nodes:
     unsigned int children;
     memcpy(&children, data + position, sizeof(unsigned int));
     position += sizeof(unsigned int);
-    node->setnumChildren(children);
 
+    Node* node = new Node(nodeName, {}, nullptr, matrix);
+    node->setnumChildren(children);
     return node;
 }
 

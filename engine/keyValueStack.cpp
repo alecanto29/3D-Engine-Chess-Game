@@ -32,6 +32,6 @@ bool KeyValueStack::decrementValue(int id) {
 bool KeyValueStack::getInitialized() const {
     return initialized;
 }
-bool KeyValueStack::setInitialized(bool init) {
+void KeyValueStack::setInitialized(bool init) {
     initialized = init;
 }

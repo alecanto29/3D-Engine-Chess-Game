@@ -11,7 +11,7 @@ public:
     int firstId() const;
     bool decrementValue(int id);
     bool getInitialized() const;
-    bool setInitialized(bool init);
+    void setInitialized(bool init);
 
 
 private:

@@ -20,7 +20,7 @@ void List::printHierarchy() const {
         // Stampa il nodo corrente con l'indentazione basata sulla profondità
         for (int i = 0; i < depth; ++i) std::cout << "    "; // Indentazione
         std::cout << "Nodo: " << node->getName()
-            << ", Numero figli: " << node->getNumberOfChild();
+            << ", Numero figli: " << node->getnumChildren();
         if (Node* parent = node->getParent()) {
             std::cout << ", Figlio di: " << parent->getName();
         }

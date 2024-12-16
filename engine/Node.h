@@ -22,7 +22,7 @@ private:
 public:
 
 	//costruttore e distruttore
-	Node(std::vector<Node*> children, Node* parent, glm::mat4 modelMatrix);
+	Node(std::string name, std::vector<Node*> children = {}, Node* parent = nullptr, glm::mat4 modelMatrix = glm::mat4(1.0f));
 	Node()=default;
 
 	virtual ~Node() = default;
@@ -44,9 +44,6 @@ public:
 	Node* getChild(int posizione) const; 
 	void addChild(Node* child);
 	void removeChild(Node* nodeToRemove);
-
-
-	unsigned int getNumberOfChild() const;
 
 	const std::vector<Node*>& getChildren() const;
 	void setChildren(const std::vector<Node*>& newChildren);

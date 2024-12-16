@@ -17,14 +17,12 @@ std::string OvoReader::extractPath(const std::string& fullPath) {
 }
 
 void OvoReader::graph_creator(Node* node) {
-
-    std::cout << "nome nodo: " << node->getName() << std::endl;
-    
     int parent_id = kvStack.firstId();
 
     if (parent_id > -1) {
 
         Node* parent = nodes[0]->findByID(parent_id);
+        std::cout << parent->getName() << std::endl;
 
         if (parent) {
             node->setParent(parent);
@@ -34,12 +32,8 @@ void OvoReader::graph_creator(Node* node) {
         kvStack.decrementValue(parent_id);
     }
 
-    std::cout << "numero figli: " << node->getNumberOfChild() << std::endl;
-
-    if (node->getNumberOfChild() > 0) {
-        kvStack.push(node->getID(), node->getNumberOfChild());
-        std::cout << "primo elemento stack " << node->getName() << std::endl;
-
+    if (node->getnumChildren() > 0) {
+        kvStack.push(node->getID(), node->getnumChildren());
     }
 
     nodes.push_back(node);
@@ -96,7 +90,6 @@ Node* OvoReader::reader(const std::string& paramFile) {
         case OvoReader::Type::SKINNED: {
             Mesh* mesh = readMesh(data.data(), position, materials);
             graph_creator(mesh);
-
         } break;
 
         case OvoReader::Type::LIGHT: {
