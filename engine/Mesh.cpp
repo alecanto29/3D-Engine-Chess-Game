@@ -24,6 +24,20 @@ Material* Mesh::getMaterial() const {
     return material;
 }
 
+void Mesh::addVertex(Vertex* v, int lod) {
+    if (vertices.size() <= lod) {
+        std::vector<Vertex*> tempVec;
+        tempVec.push_back(v);
+        vertices.push_back(tempVec);
+    }
+    else
+        vertices.at(lod).push_back(v);
+}
+
+std::vector<Vertex*> Mesh::getVertices(int lod) {
+    return vertices.at(lod);
+}
+
 void Mesh::render(const glm::mat4& finalMatrix) {
     std::cout << "Sono dentro render mesh" << std::endl;
 

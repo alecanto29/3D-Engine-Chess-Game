@@ -5,6 +5,7 @@
 #include "Material.h"
 #include "Mesh.h"
 #include "Light.h"
+#include "vertex.h"
 
 // GLM
 #include <glm/glm.hpp>
@@ -39,6 +40,8 @@ public:
    Mesh* readMesh(char* data, unsigned int& position, const std::vector<Material*>& materials);
 
    Light* readLight(char* data, unsigned int& position);
+
+   std::vector<Vertex*> tempVertices;
 
 private:
    // Private constructor for Singleton

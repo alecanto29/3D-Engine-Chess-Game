@@ -107,6 +107,10 @@ Mesh* ReadData::readMesh(char* data, unsigned int& position, const std::vector<M
     position += sizeof(unsigned int);
     mesh->setnumChildren(childrenCount);
 
+    // Optional target node
+    std::string targetName(data + position);
+    position += static_cast<unsigned int>(targetName.length()) + 1;
+
     // Mesh subtype
     unsigned char subtype;
     memcpy(&subtype, data + position, sizeof(unsigned char));
@@ -115,11 +119,8 @@ Mesh* ReadData::readMesh(char* data, unsigned int& position, const std::vector<M
     // Material name
     std::string materialName(data + position);
     position += static_cast<unsigned int>(materialName.length()) + 1;
-    if (mesh->getMaterial() != nullptr) {
-        mesh->getMaterial()->setName(materialName);
-    }
 
-    // Associate the corresponding material (if found)
+    // Associate the corresponding material
     Material* associatedMaterial = nullptr;
     for (const auto& material : materials) {
         if (material->getName() == materialName) {
@@ -128,6 +129,75 @@ Mesh* ReadData::readMesh(char* data, unsigned int& position, const std::vector<M
         }
     }
     mesh->setMaterial(associatedMaterial);
+
+    // Bounding sphere radius:
+    float radius;
+    memcpy(&radius, data + position, sizeof(float));
+    position += sizeof(float);
+
+    // Bounding box min corner:
+    glm::vec3 bBoxMin;
+    memcpy(&bBoxMin, data + position, sizeof(glm::vec3));
+    position += sizeof(glm::vec3);
+
+    // Skip bounding box max corner
+    position += sizeof(glm::vec3);
+
+    // Optional physics properties
+    unsigned char hasPhysics;
+    memcpy(&hasPhysics, data + position, sizeof(unsigned char));
+    position += sizeof(unsigned char);
+
+    // Read vertices and faces
+    unsigned int LODs;
+    memcpy(&LODs, data + position, sizeof(unsigned int));
+    position += sizeof(unsigned int);
+
+    std::cout << "\tLODs: " << LODs << std::endl;
+
+    for (unsigned int l = 0; l < LODs; l++) {
+        unsigned int vertices, faces;
+        memcpy(&vertices, data + position, sizeof(unsigned int));
+        position += sizeof(unsigned int);
+
+        memcpy(&faces, data + position, sizeof(unsigned int));
+        position += sizeof(unsigned int);
+
+        std::cout << "\tNr. of vertices: " << vertices << "\n\tNr. of faces: " << faces << std::endl;
+
+        for (unsigned int c = 0; c < vertices; c++) {
+            glm::vec3 vertex;
+            memcpy(&vertex, data + position, sizeof(glm::vec3));
+            position += sizeof(glm::vec3);
+
+            unsigned int normalData, textureData, tangentData;
+            memcpy(&normalData, data + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+
+            memcpy(&textureData, data + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+
+            memcpy(&tangentData, data + position, sizeof(unsigned int));
+            position += sizeof(unsigned int);
+
+            glm::vec4 normal = glm::unpackSnorm3x10_1x2(normalData);
+            Vertex* newVertex = new Vertex(vertex, glm::vec3(normal.x, normal.y, normal.z));
+            glm::vec2 uv = glm::unpackHalf2x16(textureData);
+            newVertex->setTextureCoordinates(uv);
+            tempVertices.push_back(newVertex);
+        }
+
+        for (unsigned int c = 0; c < faces; c++) {
+            unsigned int face[3];
+            memcpy(face, data + position, sizeof(unsigned int) * 3);
+            position += sizeof(unsigned int) * 3;
+
+            for (int i = 0; i < 3; i++) {
+                mesh->addVertex(tempVertices.at(face[i]), l);
+            }
+        }
+        tempVertices.clear();
+    }
 
     return mesh;
 }
