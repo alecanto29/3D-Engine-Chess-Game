@@ -4,7 +4,7 @@
 #include <stdexcept> // Per lanciare eccezioni in caso di errori
 #include <iostream>
 
-Node* readNode(char* data, unsigned int position) {
+Node* ReadData::readNode(char* data, unsigned int position) {
     // Node name:
     std::string nodeName(data + position);
     position += static_cast<unsigned int>(nodeName.length()) + 1;
@@ -24,7 +24,7 @@ Node* readNode(char* data, unsigned int position) {
     return node;
 }
 
-Material* readMaterial(char* data, unsigned int position) {
+Material* ReadData::readMaterial(char* data, unsigned int position) {
     Material* material = new Material();
 
     // Material name:
@@ -88,7 +88,7 @@ Material* readMaterial(char* data, unsigned int position) {
     return material;
 }
 
-Mesh* readMesh(char* data, unsigned int& position, const std::vector<Material*>& materials) {
+Mesh* ReadData::readMesh(char* data, unsigned int& position, const std::vector<Material*>& materials) {
     // Read the mesh name
     std::string meshName(data + position);
     position += static_cast<unsigned int>(meshName.length()) + 1;
@@ -132,7 +132,7 @@ Mesh* readMesh(char* data, unsigned int& position, const std::vector<Material*>&
     return mesh;
 }
 
-Light* readLight(char* data, unsigned int& position) {
+Light* ReadData::readLight(char* data, unsigned int& position) {
     // Read the light name
     std::string lightName(data + position);
     position += static_cast<unsigned int>(lightName.length()) + 1;

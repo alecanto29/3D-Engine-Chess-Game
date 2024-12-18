@@ -40,6 +40,7 @@ void OvoReader::graph_creator(Node* node) {
 
 // Main function to read the OVO file
 Node* OvoReader::reader(const std::string& paramFile) {
+   ReadData& dataReader = ReadData::getInstance();
     // Open the file for reading
     std::ifstream dat(paramFile, std::ios::binary);
     if (!dat) {
@@ -75,24 +76,24 @@ Node* OvoReader::reader(const std::string& paramFile) {
             break;
 
         case OvoReader::Type::NODE: {
-            Node* node = readNode(data.data(), position);
+            Node* node = dataReader.readNode(data.data(), position);
             graph_creator(node);
         } break;
 
         case OvoReader::Type::MATERIAL: {
-            Material* material = readMaterial(data.data(), position);
+            Material* material = dataReader.readMaterial(data.data(), position);
 
             materials.push_back(material);
         } break;
 
         case OvoReader::Type::MESH:
         case OvoReader::Type::SKINNED: {
-            Mesh* mesh = readMesh(data.data(), position, materials);
+            Mesh* mesh = dataReader.readMesh(data.data(), position, materials);
             graph_creator(mesh);
         } break;
 
         case OvoReader::Type::LIGHT: {
-            Light* light = readLight(data.data(), position);
+            Light* light = dataReader.readLight(data.data(), position);
             graph_creator(light);
         } break;
 
