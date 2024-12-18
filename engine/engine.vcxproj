@@ -95,6 +95,7 @@
     <ClCompile Include="OvoReader.cpp" />
     <ClCompile Include="readData.cpp" />
     <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="vertex.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Camera.h" />
@@ -109,6 +110,7 @@
     <ClInclude Include="OvoReader.h" />
     <ClInclude Include="readData.h" />
     <ClInclude Include="Texture.h" />
+    <ClInclude Include="vertex.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
