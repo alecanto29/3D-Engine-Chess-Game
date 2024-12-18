@@ -45,3 +45,10 @@ glm::mat4 Camera::getCameraMatrix() const {
     }
     return glm::mat4(1.0f); // Matrice identità se non c'è un parent
 }
+
+
+void Camera::translate(const glm::vec3& translation) {     
+    //Applica la traslazione alla matrice locale
+    projectionMatrix = glm::translate(projectionMatrix, translation);
+    std::cout << "localMatrix aggiornata:" << std::endl;
+}

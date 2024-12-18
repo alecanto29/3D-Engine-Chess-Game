@@ -23,5 +23,7 @@ struct Camera : public Node {
 	void render(const glm::mat4& finalMatrix) override;
 
 	glm::mat4 getCameraMatrix() const; // ritorna l'inversa della matrice di worldCoordinates del nodo parent
+
+	void translate(const glm::vec3& translation);
 };
 

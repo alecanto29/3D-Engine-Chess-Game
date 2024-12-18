@@ -7,6 +7,8 @@
 //C++
 #include <iostream>
 
+#include <glm/gtc/type_ptr.hpp>
+
 
 Mesh::Mesh(const std::string& name, Node* parent, glm::mat4 localMatrix, Material* mat)
     : Node(name, {}, parent, localMatrix) { // Chiamata al costruttore di Node
@@ -57,10 +59,19 @@ void Mesh::render(const glm::mat4& finalMatrix) {
     // Carica la matrice nel contesto OpenGL:
     glLoadMatrixf(glm::value_ptr(finalMatrix));
 
-    //glColor3f(1.0f, 0.0f, 0.0f);
-    glutSolidCube(5);
+    glFrontFace(GL_CCW);
+    glBegin(GL_TRIANGLES);
+    //render with the scale
+    for (Vertex* v : vertices.at(lod)) {
+        //glColor4fv();
+        glNormal3fv(glm::value_ptr(v->getNormal()));
+        glTexCoord2fv(glm::value_ptr(v->getTextureCoordinates()));
+        glVertex3fv(glm::value_ptr(v->getPosition()));
+    }
+    glEnd();
 
     std::cout << "Rendering Mesh completato con matrice combinata" << std::endl;
 
 }
+
 

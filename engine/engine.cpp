@@ -2,7 +2,7 @@
  * @file		engine.cpp
  * @brief	Graphics engine main file
  *
- * @author	Achille Peternier (C) SUPSI [achille.peternier@supsi.ch] << change this to your group members
+ * @author	Alessandro
  */
 
 
@@ -108,9 +108,19 @@ bool Eng::MVsio::load(std::string path)
     OvoReader ovoReader = OvoReader();
     Node* root = ovoReader.reader(path);
 
+    Camera* camera = new Camera("MainCamera", root, glm::mat4(1.0f));    
+    camera->setPerspective(45.0f, 16.0f / 9.0f, 0.1f, 100.0f);    
+
+    camera->translate(glm::vec3(0.0f, 0.0f, -100.0f));
+    currentCamera = camera;
+    
+
     if (root) {
         nodeList.pass(root);
+        rootNode = root;
+
         nodeList.printHierarchy();
+        std::cout << "sono dopo hierarchy" << std::endl;
     }
 
     return true;
@@ -118,11 +128,13 @@ bool Eng::MVsio::load(std::string path)
 
 void Eng::MVsio::renderScene() {
     // Calcola le matrici di vista e proiezione della camera corrente
+    std::cout << "sono all'inzio render" << std::endl;
     if (currentCamera && rootNode) {
-          glm::mat4 viewMatrix = currentCamera->getCameraMatrix();
-          currentCamera->render(glm::mat4(1.0f)); // carica la matrice di proiezione su opengl
-
-          nodeList.render(viewMatrix);
+        std::cout << "sono dentro if render" << std::endl;
+        glm::mat4 viewMatrix = currentCamera->getCameraMatrix();
+        currentCamera->render(glm::mat4(1.0f)); // carica la matrice di proiezione su opengl
+        std::cout << "sono prima del render" << std::endl;
+        nodeList.render(viewMatrix);
     }
 }
 

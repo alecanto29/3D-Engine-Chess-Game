@@ -15,9 +15,11 @@ class Node : public Object {
 private:
 	std::vector<Node*> children; // lista di puntatori ai nodi
 	Node* parent; // puntatore al nodo padre
-	glm::mat4 localMatrix;
 	unsigned int numChildren;
 
+
+protected:
+	glm::mat4 localMatrix;
 
 public:
 

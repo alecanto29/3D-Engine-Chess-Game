@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
    // Init engine:
    eng.init(argc, argv);
 
-   if (eng.load("C:/Users/franc/Desktop/cg_ovosdk/examples/prova.ovo")) { // se caricamento andato a buon fine -> render
+   if (eng.load("C:/Users/franc/Desktop/prova.ovo")) { // se caricamento andato a buon fine -> render
 	   eng.renderScene();
    }
 
