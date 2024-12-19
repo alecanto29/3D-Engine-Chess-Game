@@ -61,7 +61,7 @@ OBJ_RELEASE = $(OBJDIR_RELEASE)/engine.o \
 			$(OBJDIR_RELEASE)/keyValueStack.o \
 			$(OBJDIR_RELEASE)/vertex.o
 
-all: debug release clean
+all: debug release
 
 clean: clean_debug clean_release
 
