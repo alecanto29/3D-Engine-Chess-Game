@@ -8,9 +8,6 @@ List::List() {
    std::cout << "Lista creata. Nessun nodo iniziale." << std::endl;
 }
 
-#include <iostream>
-#include "list.h" // Include della classe List e Node
-
 // Metodo per stampare la gerarchia del grafo di scena
 void List::printHierarchy() const {
     // Funzione ricorsiva per esplorare e stampare i nodi
