@@ -7,6 +7,7 @@ stages:
   - structure
   - engine
   - client
+  - test
 
 image: gitlab-edu.supsi.ch:5050/dti-isin/labingsw/common:ubuntu2404-cg
 
@@ -18,6 +19,7 @@ structure:
 #    - '[ -d dependencies ] || exit 1'
     - '[ -d engine ] || exit 1'
     - '[ -d client ] || exit 1'
+    - '[ -d test ] || exit 1'
 
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
@@ -69,4 +71,26 @@ client:
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
     - if: $CI_COMMIT_BRANCH == "ovo-reader"
+  
+test:
+  stage: test
 
+  before_script:
+    - 'cd test'
+
+  script:
+    - 'make clean'
+    - 'make'
+
+  after_script:
+    - 'cd ..'
+
+  artifacts:
+    paths:
+      - test/bin/Release/*
+      - test/bin/Debug/*
+
+
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH == "ovo-reader"
