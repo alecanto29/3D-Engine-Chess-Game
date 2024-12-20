@@ -23,7 +23,6 @@ structure:
 
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
-    - if: $CI_COMMIT_BRANCH == "ovo-reader"
 
 
 engine:
@@ -46,7 +45,6 @@ engine:
 
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
-    - if: $CI_COMMIT_BRANCH == "ovo-reader"
 
 
 client:
@@ -70,8 +68,8 @@ client:
 
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
-    - if: $CI_COMMIT_BRANCH == "ovo-reader"
   
+
 test:
   stage: test
 
@@ -90,7 +88,5 @@ test:
       - test/bin/Release/*
       - test/bin/Debug/*
 
-
   rules:
     - if: $CI_COMMIT_BRANCH == "dev"
-    - if: $CI_COMMIT_BRANCH == "ovo-reader"
